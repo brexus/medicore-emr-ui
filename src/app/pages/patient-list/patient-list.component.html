@@ -1,0 +1,67 @@
+<div class="p-6">
+
+  <div class="mb-6 grid col-span-2 grid-flow-col justify-between items-center">
+    <div class="flex flex-col items-start">
+      <h2 class="text-2xl font-bold">Patient records</h2>
+      <p class="text-gray-500 mt-1">Detailed information about the patient and their medical record.</p>
+    </div>
+    <button routerLink="/patient/new" class="btn btn-primary">Add patient</button>
+
+  </div>
+
+  <div *ngIf="isLoading" class="flex flex-col justify-center items-center py-20">
+    <span class="loading loading-spinner loading-lg text-primary"></span>
+    <p class="mt-4 text-gray-500">Pobieranie danych z serwera...</p>
+  </div>
+
+  <div *ngIf="!isLoading" class="overflow-x-auto bg-base-100 rounded-box shadow min-h-[16rem]">
+    <table class="table table-zebra w-full">
+
+      <thead>
+      <tr class="bg-base-200 text-base">
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>PESEL</th>
+        <th>Phone number</th>
+        <th>Email</th>
+        <th>Date of birth</th>
+        <th>Gender</th>
+        <th>Details</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let patient of patientsList" class="h-[60px]">
+        <th>{{ patient.id }}</th>
+        <td class="font-medium">{{ patient.firstName }}</td>
+        <td class="font-medium">{{ patient.lastName }}</td>
+        <td>{{ patient.pesel }}</td>
+        <td>{{ patient.phoneNumber }}</td>
+        <td>{{ patient.email }}</td>
+        <td>{{ patient.dateOfBirth }}</td>
+        <td>
+          <div class="badge badge-outline"
+               [ngClass]="patient.gender === 'MALE' ? 'badge-info' : 'badge-secondary'">
+            {{ patient.gender === 'MALE' ? 'Mężczyzna' : 'Kobieta' }}
+          </div>
+        </td>
+        <td>
+          <a routerLink="/patient/{{patient.id}}" class="">
+            <lucide-icon name="eye"></lucide-icon>
+          </a>
+        </td>
+      </tr>
+
+      <tr *ngIf="patientsList.length === 0">
+        <td colspan="5" class="text-center py-10 text-gray-500">
+          Brak pacjentów w systemie. Kliknij "Dodaj Pacjenta", aby rozpocząć.
+
+        </td>
+      </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+</div>

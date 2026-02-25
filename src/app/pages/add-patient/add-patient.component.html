@@ -1,0 +1,168 @@
+<div class="p-6 max-w-4xl mx-auto">
+<!--  <div class="mb-8">-->
+<!--    <app-go-back-button customLink="/patient" label="Back to patients list" customClasses="mb-3" />-->
+<!--    <h2 class="text-2xl font-bold">Add new patient</h2>-->
+<!--    <p class="text-gray-500 mt-1">Fill out the form below to register a patient in the system.</p>-->
+<!--  </div>-->
+
+  <div class="mb-6 grid col-span-2 grid-flow-col justify-between items-center">
+    <div class="flex flex-col items-start">
+      <h2 class="text-2xl font-bold">Patient Details</h2>
+      <p class="text-gray-500 mt-1">Detailed information about the patient and their medical record.</p>
+    </div>
+    <app-go-back-button customLink="/patient" label="Back to patients list"/>
+  </div>
+
+
+
+  <form [formGroup]="patientForm" (ngSubmit)="onSubmit()" class="space-y-6">
+
+    <div class="card bg-base-100 shadow-sm border border-base-200">
+      <div class="card-body">
+        <h3 class="card-title text-lg border-b border-base-200 pb-2 mb-4">Master data</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="form-control w-full">
+            <div class="label"><span class="label-text font-medium">First Name</span></div>
+            <input [class.input-error]="patientForm.get('firstName')?.invalid && patientForm.get('firstName')?.touched"
+                   type="text" formControlName="firstName" class="input input-bordered w-full"/>
+
+          </label>
+
+          <label class="form-control w-full">
+            <div class="label"><span class="label-text font-medium">Last Name</span></div>
+            <input [class.input-error]="patientForm.get('lastName')?.invalid && patientForm.get('lastName')?.touched"
+                   type="text" formControlName="lastName" class="input input-bordered w-full"/>
+          </label>
+
+          <label class="form-control w-full">
+            <div class="label"><span class="label-text font-medium">PESEL</span></div>
+            <input [class.input-error]="patientForm.get('pesel')?.invalid && patientForm.get('pesel')?.touched"
+                   type="text" formControlName="pesel" class="input input-bordered w-full"/>
+          </label>
+
+          <label class="form-control w-full">
+            <div class="label">
+              <span class="label-text font-medium">
+                Date of birth
+                <span class="label-text-alt text-base-content/50 italic">(optional)</span>
+              </span>
+            </div>
+            <input type="date" formControlName="dateOfBirth" class="input input-bordered w-full"/>
+          </label>
+
+          <label class="form-control w-full">
+            <div class="label">
+              <span class="label-text font-medium">
+                Gender
+              </span>
+            </div>
+            <select formControlName="gender" class="select select-bordered w-full">
+              <option value="MALE">Male</option>
+              <option value="FEMALE">Female</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card bg-base-100 shadow-sm border border-base-200">
+      <div class="card-body">
+        <h3 class="card-title text-lg border-b border-base-200 pb-2 mb-4">Contact Details</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="form-control w-full">
+            <div class="label">
+              <span class="label-text font-medium">
+                Phone Number
+                <span class="label-text-alt text-base-content/50 italic">(optional)</span>
+              </span>
+            </div>
+            <input type="text" formControlName="phoneNumber" class="input input-bordered w-full"/>
+            <div class="label">
+              <span class="label-text-alt text-gray-400">Format: 123 456 789</span>
+            </div>
+          </label>
+
+          <label class="form-control w-full">
+            <div class="label">
+              <span class="label-text font-medium">
+                E-mail
+                <span class="label-text-alt text-base-content/50 italic">(optional)</span>
+              </span>
+            </div>
+            <input type="email" formControlName="email" class="input input-bordered w-full"/>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card bg-base-100 shadow-sm border border-base-200" formGroupName="address">
+      <div class="card-body">
+        <h3 class="card-title text-lg border-b border-base-200 pb-2 mb-4">Residential Address</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <label class="form-control w-full md:col-span-2">
+            <div class="label">
+              <span class="label-text font-medium">
+                Street <span class="label-text-alt text-base-content/50 italic">(optional)</span>
+              </span>
+            </div>
+            <input type="text" formControlName="street" class="input input-bordered w-full"/>
+          </label>
+
+          <div class="grid grid-cols-2 gap-2 w-full">
+            <label class="form-control w-full">
+              <div class="label"><span class="label-text font-medium text-nowrap">Building Number</span></div>
+              <input
+                [class.input-error]="patientForm.get('address.buildingNumber')?.invalid && patientForm.get('address.buildingNumber')?.touched"
+                type="text" formControlName="buildingNumber" class="input input-bordered w-full"/>
+            </label>
+            <label class="form-control w-full">
+              <div class="label">
+                <span class="label-text font-medium">
+                  Apartment Number
+                  <span class="label-text-alt text-base-content/50 italic">(optional)</span>
+                </span>
+              </div>
+              <input type="text" formControlName="apartmentNumber" class="input input-bordered w-full"/>
+            </label>
+          </div>
+
+          <label class="form-control w-full">
+            <div class="label"><span class="label-text font-medium">Zip Code</span></div>
+            <input
+              [class.input-error]="patientForm.get('address.zipCode')?.invalid && patientForm.get('address.zipCode')?.touched"
+              type="text" formControlName="zipCode" class="input input-bordered w-full"/>
+            <div class="label">
+              <span class="label-text-alt text-gray-400">Format: 00-000</span>
+            </div>
+          </label>
+
+          <label class="form-control w-full md:col-span-2">
+            <div class="label"><span class="label-text font-medium">City</span></div>
+            <input
+              [class.input-error]="patientForm.get('address.city')?.invalid && patientForm.get('address.city')?.touched"
+              formControlName="city" class="input input-bordered w-full"/>
+          </label>
+
+          <label class="form-control w-full md:col-span-3">
+            <div class="label"><span class="label-text font-medium">Country</span></div>
+            <input
+              [class.input-error]="patientForm.get('address.country')?.invalid && patientForm.get('address.country')?.touched"
+              type="text" formControlName="country" class="input input-bordered w-full"/>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-4 mt-6">
+      <button type="button" class="btn btn-ghost" routerLink="/patient">Cancel</button>
+
+      <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
+        <span *ngIf="isSubmitting" class="loading loading-spinner loading-sm"></span>
+        Save Patient
+      </button>
+    </div>
+
+  </form>
+</div>

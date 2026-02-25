@@ -1,0 +1,104 @@
+<div class="p-6 max-w-7xl mx-auto">
+  <div class="mb-6 grid col-span-2 grid-flow-col justify-between items-center">
+    <div class="flex flex-col items-start">
+      <h2 class="text-2xl font-bold">Patient Details</h2>
+      <p class="text-gray-500 mt-1">Detailed information about the patient and their medical record.</p>
+    </div>
+    <app-go-back-button customLink="/patient" label="Back to patients list" customClasses="mb-3"/>
+  </div>
+
+  <div *ngIf="isLoading" class="flex flex-col justify-center items-center py-20">
+    <span class="loading loading-spinner loading-lg text-primary"></span>
+    <p class="mt-4 text-gray-500">Pobieranie karty pacjenta...</p>
+  </div>
+
+  <div *ngIf="!isLoading && patient" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <div class="card bg-base-100 shadow-sm border border-base-200">
+      <div class="card-body">
+        <h3 class="card-title text-lg border-b border-base-200 pb-2 mb-2">
+          📋 Dane Podstawowe
+        </h3>
+        <div class="space-y-4 mt-2">
+          <div class="flex flex-col">
+            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">System ID:</span>
+            <span class="font-mono tracking-wide">{{ patient.id }}</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Imię i nazwisko</span>
+            <span class="font-medium text-lg">{{ patient.firstName }} {{ patient.lastName }}</span>
+          </div>
+
+          <div class="flex flex-col">
+            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Numer PESEL</span>
+            <span class="font-mono tracking-wide">{{ patient.pesel }}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="flex flex-col">
+              <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Data urodzenia</span>
+              <span>{{ patient.dateOfBirth || 'Brak' }}</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Płeć</span>
+              <span>{{ patient.gender === 'MALE' ? 'Mężczyzna' : 'Kobieta' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card bg-base-100 shadow-sm border border-base-200">
+      <div class="card-body">
+        <h3 class="card-title text-lg border-b border-base-200 pb-2 mb-2">
+          📞 Dane Kontaktowe
+        </h3>
+        <div class="space-y-4 mt-2">
+          <div class="flex flex-col">
+            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Numer telefonu</span>
+            <span class="font-medium">{{ patient.phoneNumber || 'Brak numeru' }}</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Adres E-mail</span>
+            <span>{{ patient.email || 'Brak adresu e-mail' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card bg-base-100 shadow-sm border border-base-200">
+      <div class="card-body">
+        <h3 class="card-title text-lg border-b border-base-200 pb-2 mb-2">
+          🏠 Adres Zamieszkania
+        </h3>
+
+        <div *ngIf="patient.address; else noAddress" class="space-y-4 mt-2">
+          <div class="flex flex-col">
+            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Ulica i numer</span>
+            <span class="font-medium">
+              {{ patient.address.street }} {{ patient.address.buildingNumber }}
+              <ng-container
+                *ngIf="patient.address.apartmentNumber">/ {{ patient.address.apartmentNumber }}</ng-container>
+            </span>
+          </div>
+          <div class="flex flex-col">
+            <span
+              class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Kod pocztowy i miasto</span>
+            <span>{{ patient.address.zipCode }} {{ patient.address.city }}</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Kraj</span>
+            <span>{{ patient.address.country }}</span>
+          </div>
+        </div>
+
+        <ng-template #noAddress>
+          <div class="text-gray-400 italic py-4">
+            Brak przypisanego adresu w systemie.
+          </div>
+        </ng-template>
+
+      </div>
+    </div>
+
+  </div>
+</div>

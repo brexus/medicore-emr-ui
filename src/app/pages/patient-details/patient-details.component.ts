@@ -1,0 +1,45 @@
+import {Component} from '@angular/core';
+import {ActivatedRoute} from "@angular/router";
+import {PatientResponse} from "../../../../../medicore-common-lib-ui/dist/clinic-models";
+import {PatientService} from "../../services/patient.service";
+
+@Component({
+  selector: 'app-patient-details',
+  templateUrl: './patient-details.component.html',
+  styleUrl: './patient-details.component.scss'
+})
+export class PatientDetailsComponent {
+
+  isLoading: boolean = true;
+  patient?: PatientResponse;
+
+  constructor(private patientService: PatientService, private route: ActivatedRoute) {
+  }
+
+  ngOnInit() {
+    const idParam = this.route.snapshot.paramMap.get('id');
+
+    if (idParam) {
+      const patientId = parseInt(idParam);
+      this.fetchPatientData(patientId);
+    }
+
+  }
+
+  fetchPatientData(id: number) {
+    this.isLoading = true;
+
+    this.patientService.getPatientById(id).subscribe({
+      next: (data: PatientResponse) => {
+        this.patient = data;
+        this.isLoading = false;
+      },
+      error: (err) => {
+        console.error('Wystąpił błąd podczas komunikacji z API:', err);
+        this.isLoading = false;
+      }
+    });
+
+  }
+
+}
