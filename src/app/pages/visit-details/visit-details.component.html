@@ -1,0 +1,99 @@
+<div class="container mx-auto p-4 lg:p-8" *ngIf="visit">
+
+  <div class="flex items-center gap-4 mb-8">
+    <app-go-back-button label="Back" customLink="/visit"></app-go-back-button>
+    <h2 class="text-3xl font-bold text-base-content">Details about visit nr {{ visit.id }}</h2>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="flex flex-col gap-6 lg:col-span-1">
+
+      <div class="card bg-base-100 shadow-sm border border-base-200">
+        <div class="card-body">
+          <h3 class="card-title text-lg border-b border-base-200 pb-2">Dane pacjenta</h3>
+          <div class="flex flex-col gap-2 mt-2 text-base-content/80">
+            <p><span
+              class="font-semibold text-base-content">Patient:</span> {{ visit.patient.firstName }} {{ visit.patient.lastName }}
+            </p>
+            <p><span class="font-semibold text-base-content">PESEL:</span> {{ visit.patient.pesel }}</p>
+            <p><span class="font-semibold text-base-content">Date of birth:</span> {{ visit.patient.dateOfBirth }}</p>
+            <p>
+              <span class="font-semibold text-base-content">Gender: </span>
+              <span class="badge badge-outline" [ngClass]="visit.patient.gender === 'MALE' ? 'badge-info' : 'badge-secondary'">
+                {{ visit.patient.gender }}
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card bg-base-100 shadow-sm border border-base-200">
+        <div class="card-body">
+          <h3 class="card-title text-lg border-b border-base-200 pb-2">Szczegóły wizyty</h3>
+          <div class="flex flex-col gap-2 mt-2 text-base-content/80">
+            <p><span class="font-semibold text-base-content">Data:</span> {{ visit.visitDate | date:'dd.MM.yyyy' }}</p>
+            <p><span class="font-semibold text-base-content">Godzina:</span> {{ visit.visitDate | date:'HH:mm' }}</p>
+            <p>
+              <span class="font-semibold text-base-content">Status:</span>
+              <span class="badge ml-2">
+                {{ visit.status }}
+              </span>
+            </p>
+
+            <div class="mt-4 p-3 bg-base-200 rounded-lg">
+              <span class="block font-semibold text-base-content text-sm mb-1">Objawy przy rejestracji:</span>
+              <span class="italic text-sm"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="lg:col-span-2 flex flex-col">
+
+      <div class="card bg-base-100 shadow-sm border border-base-200 h-full">
+        <div class="card-body flex flex-col h-full">
+          <h2 class="card-title text-xl pt-2 pb-4 border-b border-base-200">Medical records</h2>
+
+          <h3 class="card-title text-base pt-2 pb-2">Symptoms:</h3>
+          <textarea
+            class="textarea textarea-bordered textarea-md w-full flex-grow font-sans resize-y min-h-[100px]"
+            placeholder="Symptoms..." [(ngModel)]="medicalRecord.symptoms"></textarea>
+
+          <h3 class="card-title text-base pt-4 pb-2">Physical examination</h3>
+          <textarea
+            class="textarea textarea-bordered textarea-md w-full flex-grow font-sans resize-y min-h-[100px]"
+            placeholder="Physical examination..." [(ngModel)]="medicalRecord.physicalExamination"></textarea>
+
+          <h3 class="card-title text-base pt-4 pb-2">Diagnosis</h3>
+          <textarea
+            class="textarea textarea-bordered textarea-md w-full flex-grow font-sans resize-y min-h-[100px]"
+            placeholder="Diagnosis..." [(ngModel)]="medicalRecord.diagnosis"></textarea>
+
+          <h3 class="card-title text-base pt-4 pb-2">Recommendations</h3>
+          <textarea
+            class="textarea textarea-bordered textarea-md w-full flex-grow font-sans resize-y min-h-[100px]"
+            placeholder="Recommendations..." [(ngModel)]="medicalRecord.recommendations"></textarea>
+
+
+          <div class="card-actions justify-end mt-6 pt-4 border-t border-base-200">
+            <button class="btn btn-primary" (click)="upsertMedicalRecords()">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                   stroke="currentColor" class="w-5 h-5 mr-1">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z"/>
+              </svg>
+              Save notes
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="flex justify-center items-center h-64" *ngIf="!visit">
+  <span class="loading loading-spinner loading-lg text-primary"></span>
+</div>

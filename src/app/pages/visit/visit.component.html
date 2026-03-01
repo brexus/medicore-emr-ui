@@ -8,18 +8,17 @@
   </div>
 
   <div class="visits-list space-y-4">
-
-    <!--    <div *ngFor="let visit of visits"-->
-    <!--         class="visit-card p-4 rounded-lg shadow border-l-4 flex justify-between items-center transition-all"-->
-    <!--         [ngClass]="getStatusClass(visit.status)">-->
-    <div class="visit-card p-4 rounded-lg shadow border-l-4 flex justify-between items-center transition-all">
+    <div *ngFor="let visit of visitList"
+         class="visit-card p-4 rounded-lg shadow border-l-4 flex justify-between items-center transition-all"
+         [ngClass]="getStatusClass(visit.status)">
+      <!--    <div class="visit-card p-4 rounded-lg shadow border-l-4 flex justify-between items-center transition-all">-->
 
       <div class="info">
         <div class="text-xl font-bold font-mono text-gray-700">
-          <!--          {{ visit.time }}-->
+          {{ visit.visitDate | date:'HH:mm' }}
         </div>
         <div class="text-lg">
-          <!--          {{ visit.patientName }}-->
+          {{ visit.patient.firstName }} {{ visit.patient.lastName }}
         </div>
         <!--        <span class="text-xs font-bold uppercase tracking-wide"-->
         <!--              [ngClass]="{-->
@@ -28,7 +27,7 @@
         <!--                'text-gray-500': visit.status === 'PENDING'-->
         <!--              }">-->
         <span class="text-xs font-bold uppercase tracking-wide">
-<!--          {{ visit.status }}-->
+          {{ visit.status }}
         </span>
       </div>
 
@@ -38,30 +37,23 @@
         <!--                (click)="updateStatus(visit, 'IN_PROGRESS')"-->
         <!--                class="btn btn-primary">-->
         <button class="btn btn-primary">
-          Wezwij 📢
+          Wezwij
         </button>
 
-        <!--        <button *ngIf="visit.status === 'IN_PROGRESS'"-->
-        <!--                (click)="updateStatus(visit, 'FINISHED')"-->
-        <!--                class="btn btn-success">        -->
-        <button class="btn btn-success">
-          Zakończ ✅
-        </button>
+
 
         <!--        <button *ngIf="visit.status === 'FINISHED'"-->
         <!--                (click)="updateStatus(visit, 'PENDING')"-->
         <!--                class="btn btn-outline-secondary btn-sm">-->
-        <button class="btn btn-outline-secondary btn-sm">
-          Korekta ↩️
-        </button>
+        <a routerLink="/visit/{{visit.id}}" class="btn btn-outline-secondary">
+          Details
+        </a>
 
       </div>
     </div>
 
-    <!--    <div *ngIf="visits.length === 0" class="text-center text-gray-500 mt-10">-->
-    <div class="text-center text-gray-500 mt-10">
-
-      Brak pacjentów na dzisiaj ☕
+    <div *ngIf="visitList.length === 0" class="text-center text-gray-500 mt-10">
+      No visits scheduled for today.
     </div>
 
   </div>

@@ -13,9 +13,10 @@ import {HttpClientModule} from "@angular/common/http";
 import { PatientDetailsComponent } from './pages/patient-details/patient-details.component';
 import { PatientListComponent } from './pages/patient-list/patient-list.component';
 import { AddPatientComponent } from './pages/add-patient/add-patient.component';
-import {ReactiveFormsModule} from "@angular/forms";
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import { GoBackButtonComponent } from './components/go-back-button/go-back-button.component';
 import { VisitComponent } from './pages/visit/visit.component';
+import { VisitDetailsComponent } from './pages/visit-details/visit-details.component';
 
 @NgModule({
   declarations: [
@@ -29,15 +30,17 @@ import { VisitComponent } from './pages/visit/visit.component';
     PatientListComponent,
     AddPatientComponent,
     GoBackButtonComponent,
-    VisitComponent
+    VisitComponent,
+    VisitDetailsComponent
   ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    HttpClientModule,
-    ReactiveFormsModule,
-    LucideAngularModule.pick({LayoutDashboard, Users, ClipboardPlus, Pill, Ellipsis, Eye, ArrowLeft}),
-  ],
+    imports: [
+        BrowserModule,
+        AppRoutingModule,
+        HttpClientModule,
+        ReactiveFormsModule,
+        LucideAngularModule.pick({LayoutDashboard, Users, ClipboardPlus, Pill, Ellipsis, Eye, ArrowLeft}),
+        FormsModule,
+    ],
   providers: [],
   bootstrap: [AppComponent]
 })
