@@ -1,4 +1,4 @@
-# 🏥 MediCore EMR - Web Client
+# 🏥 MediCore EMR - UI
 This repository contains the frontend Single Page Application (SPA) for the MediCore healthcare platform. It serves as the primary, interactive interface for doctors, receptionists, and clinic staff. Designed with a focus on ergonomics and speed, this Web Client connects directly to the central MediCore EMR API. As the system scales, this unified dashboard will also seamlessly integrate UI modules for the upcoming **LIS** (Laboratory Information System) and **PIMS** (Pharmacy Information Management System).
 
 ## 🚀 Core Features
