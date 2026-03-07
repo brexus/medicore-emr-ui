@@ -3,7 +3,7 @@ import {HttpClient} from "@angular/common/http";
 import {
   MedicalRecordRequest,
   MedicalRecordResponse, VisitBasicResponse,
-  VisitResponse
+  VisitResponse, VisitStatusEnum
 } from "../../../../medicore-common-lib-ui/dist/clinic-models";
 
 @Injectable({
@@ -21,6 +21,19 @@ export class VisitService {
     return this.http.get<VisitResponse>(`http://localhost:5000/api/v1/visit/${id}`);
   }
 
+  upsertMedicalNotes(medicalRecord: MedicalRecordRequest) {
+    return this.http.put<MedicalRecordResponse>(`http://localhost:5000/api/v1/visit/medical-record`, medicalRecord);
+  }
+
+  changeVisitStatus(visitId: number, newStatus: string) {
+    return this.http.patch(`http://localhost:5000/api/v1/visit/${visitId}/status`, null, {
+      params: {
+        status: newStatus
+      }
+    });
+
+  }
+
   getVisitBasicById(id: number) {
     return this.http.get<VisitResponse>(`http://localhost:5000/api/v1/visit/basic/${id}`);
   }
@@ -29,7 +42,5 @@ export class VisitService {
     return this.http.get<MedicalRecordResponse>(`http://localhost:5000/api/v1/visit/medical-record/${visitId}`);
   }
 
-  upsertMedicalNotes(medicalRecord: MedicalRecordRequest) {
-    return this.http.put<MedicalRecordResponse>(`http://localhost:5000/api/v1/visit/medical-record`, medicalRecord);
-  }
+
 }

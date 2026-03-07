@@ -2,10 +2,12 @@ import {Component, OnInit} from '@angular/core';
 import {
   MedicalRecordRequest,
   MedicalRecordResponse,
-  VisitResponse
+  VisitResponse, VisitStatusEnum
 } from "../../../../../medicore-common-lib-ui/dist/clinic-models";
 import {ActivatedRoute} from "@angular/router";
 import {VisitService} from "../../services/visit.service";
+import {FormControl, FormGroup} from "@angular/forms";
+import {EnumValue} from "@angular/compiler-cli/src/ngtsc/partial_evaluator";
 
 @Component({
   selector: 'app-visit-details',
@@ -16,20 +18,20 @@ export class VisitDetailsComponent implements OnInit {
   visitId!: number;
   visit?: VisitResponse;
 
-  medicalRecord: MedicalRecordRequest = {
-    visitId: 0,
-    symptoms: '',
-    physicalExamination: '',
-    diagnosis: '',
-    recommendations: ''
-  };
+  statusControl = new FormControl('');
+
+  medicalRecordForm = new FormGroup({
+    symptoms: new FormControl(''),
+    physicalExamination: new FormControl(''),
+    diagnosis: new FormControl(''),
+    recommendations: new FormControl('')
+  });
 
   constructor(private route: ActivatedRoute, private visitService: VisitService) {
   }
 
   ngOnInit(): void {
     this.visitId = Number(this.route.snapshot.paramMap.get('id'));
-    this.medicalRecord.visitId = this.visitId;
     this.fetchVisitDetails();
   }
 
@@ -37,16 +39,11 @@ export class VisitDetailsComponent implements OnInit {
     this.visitService.getVisitById(this.visitId).subscribe({
       next: (visit) => {
         this.visit = visit;
-        // this.fetchMedicalRecord();
+        this.statusControl.setValue(visit.status);
+        console.log('Fetched visit details:', visit);
 
         if (visit.medicalRecord) {
-          this.medicalRecord = {
-            visitId: this.visitId,
-            symptoms: visit.medicalRecord.symptoms || '',
-            physicalExamination: visit.medicalRecord.physicalExamination || '',
-            diagnosis: visit.medicalRecord.diagnosis || '',
-            recommendations: visit.medicalRecord.recommendations || ''
-          };
+          this.medicalRecordForm.patchValue(visit.medicalRecord);
         }
 
       },
@@ -56,38 +53,41 @@ export class VisitDetailsComponent implements OnInit {
     })
   }
 
-  fetchMedicalRecord(): void {
-    if (!this.visit) return;
-
-    this.visitService.getMedicalRecordByVisitId(this.visitId).subscribe({
-      next: (record) => {
-        this.medicalRecord = record;
-      },
-      error: (err) => {
-        console.error('Error fetching medical record:', err);
-      }
-    })
-  }
-
   public upsertMedicalRecords(): void {
     if (!this.visit) return;
-    console.log('Upserting medical notes with data:', this.medicalRecord);
-    this.visitService.upsertMedicalNotes(this.medicalRecord).subscribe({
+
+    const reqData: MedicalRecordRequest = {
+      visitId: this.visitId,
+      symptoms: this.medicalRecordForm.value.symptoms || '',
+      physicalExamination: this.medicalRecordForm.value.physicalExamination || '',
+      diagnosis: this.medicalRecordForm.value.diagnosis || '',
+      recommendations: this.medicalRecordForm.value.recommendations || ''
+    };
+
+    this.visitService.upsertMedicalNotes(reqData).subscribe({
       next: (upsertedRecord: MedicalRecordResponse) => {
-        this.medicalRecord = {
-          visitId: this.visitId,
-          symptoms: upsertedRecord.symptoms,
-          physicalExamination: upsertedRecord.physicalExamination,
-          diagnosis: upsertedRecord.diagnosis,
-          recommendations: upsertedRecord.recommendations
-        }
-        alert('Medical notes updated successfully!');
+        this.visit.medicalRecord = upsertedRecord;
+
+        console.log('Medical notes updated successfully!');
       },
       error: (err: any) => {
         console.error('Error updating medical notes:', err);
-        alert('Failed to update medical notes. Please try again.');
       }
     });
   }
 
+  public changeVisitStatus(): void {
+    const newStatus: VisitStatusEnum = this.statusControl.value as VisitStatusEnum;
+    if (!newStatus || !this.visit) return;
+
+    this.visitService.changeVisitStatus(this.visitId, newStatus).subscribe({
+      next: (updatedVisit: VisitResponse) => {
+        this.visit.status = newStatus;
+        console.log(`Visit status changed to ${newStatus} successfully!`);
+      },
+      error: (err: any) => {
+        console.error('Error changing visit status:', err);
+      }
+    });
+  }
 }

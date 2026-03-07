@@ -8,7 +8,7 @@ import {NavbarComponent} from './components/navbar/navbar.component';
 import {FooterComponent} from './components/footer/footer.component';
 import {DashboardComponent} from './pages/dashboard/dashboard.component';
 import {OrderComponent} from './pages/order/order.component';
-import {ClipboardPlus, LayoutDashboard, LucideAngularModule, Pill, Users, Ellipsis, Eye, ArrowLeft} from 'lucide-angular';
+import {ClipboardPlus, LayoutDashboard, LucideAngularModule, Pill, Users, Ellipsis, Eye, ArrowLeft, Save, User} from 'lucide-angular';
 import {HttpClientModule} from "@angular/common/http";
 import { PatientDetailsComponent } from './pages/patient-details/patient-details.component';
 import { PatientListComponent } from './pages/patient-list/patient-list.component';
@@ -38,7 +38,7 @@ import { VisitDetailsComponent } from './pages/visit-details/visit-details.compo
         AppRoutingModule,
         HttpClientModule,
         ReactiveFormsModule,
-        LucideAngularModule.pick({LayoutDashboard, Users, ClipboardPlus, Pill, Ellipsis, Eye, ArrowLeft}),
+        LucideAngularModule.pick({LayoutDashboard, Users, ClipboardPlus, Pill, Ellipsis, Eye, ArrowLeft, Save, User}),
         FormsModule,
     ],
   providers: [],
