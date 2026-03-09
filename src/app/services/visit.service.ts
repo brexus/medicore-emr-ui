@@ -1,45 +1,41 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import {HttpClient} from "@angular/common/http";
 import {
   MedicalRecordRequest,
-  MedicalRecordResponse, VisitBasicResponse,
-  VisitResponse, VisitStatusEnum
+  MedicalRecordResponse,
+  VisitBasicResponse,
+  VisitResponse
 } from "../../../../medicore-common-lib-ui/dist/clinic-models";
+import {environment} from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class VisitService {
 
-  constructor(private http: HttpClient) { }
+  private apiUrl = `http://localhost:${environment.apiPort}/api/v1/visit`;
+
+  constructor(private http: HttpClient) {
+  }
 
   getTodayVisits() {
-    return this.http.get<VisitBasicResponse[]>("http://localhost:5000/api/v1/visit/today");
+    return this.http.get<VisitBasicResponse[]>(`${this.apiUrl}/today`);
   }
 
   getVisitById(id: number) {
-    return this.http.get<VisitResponse>(`http://localhost:5000/api/v1/visit/${id}`);
+    return this.http.get<VisitResponse>(`${this.apiUrl}/${id}`);
   }
 
   upsertMedicalNotes(medicalRecord: MedicalRecordRequest) {
-    return this.http.put<MedicalRecordResponse>(`http://localhost:5000/api/v1/visit/medical-record`, medicalRecord);
+    return this.http.put<MedicalRecordResponse>(`${this.apiUrl}/medical-record`, medicalRecord);
   }
 
   changeVisitStatus(visitId: number, newStatus: string) {
-    return this.http.patch(`http://localhost:5000/api/v1/visit/${visitId}/status`, null, {
+    return this.http.patch(`${this.apiUrl}/${visitId}/status`, null, {
       params: {
         status: newStatus
       }
     });
-
-  }
-
-  getVisitBasicById(id: number) {
-    return this.http.get<VisitResponse>(`http://localhost:5000/api/v1/visit/basic/${id}`);
-  }
-
-  getMedicalRecordByVisitId(visitId: number) {
-    return this.http.get<MedicalRecordResponse>(`http://localhost:5000/api/v1/visit/medical-record/${visitId}`);
   }
 
 

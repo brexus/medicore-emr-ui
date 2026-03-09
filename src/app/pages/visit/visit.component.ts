@@ -1,6 +1,6 @@
 import {Component} from '@angular/core';
 import {VisitService} from "../../services/visit.service";
-import {VisitBasicResponse, VisitResponse} from "../../../../../medicore-common-lib-ui/dist/clinic-models";
+import {VisitBasicResponse} from "../../../../../medicore-common-lib-ui/dist/clinic-models";
 
 @Component({
   selector: 'app-visit',
@@ -22,7 +22,7 @@ export class VisitComponent {
 
     switch (status) {
       case 'SCHEDULED':
-        return 'bg-grey-100 text-grey-800';
+        return 'bg-gray-100 text-gray-800';
       case 'IN_PROGRESS':
         return 'bg-blue-200 text-blue-800';
       case 'COMPLETED':

@@ -1,0 +1,90 @@
+<div class="p-6 max-w-4xl mx-auto">
+  <app-header title="Add new visit">
+    <app-go-back-button/>
+  </app-header>
+
+  <form [formGroup]="visitForm" (ngSubmit)="onSubmit()" class="space-y-6">
+
+    <div class="card bg-base-100 shadow-sm border border-base-200">
+      <div class="card-body">
+        <h3 class="card-title text-lg border-b border-base-200 pb-2 mb-4">Participants</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="form-control w-full">
+            <div class="label"><span class="label-text font-medium">Patient</span></div>
+            <!--            <select [class.select-error]="visitForm.get('patientId')?.invalid && visitForm.get('patientId')?.touched"-->
+            <select formControlName="patientId" class="select select-bordered w-full">
+              <option value="" disabled selected>Select a patient...</option>
+              <option value="1">Jan Kowalski (PESEL: 12345678901)</option>
+              <option value="2">Anna Nowak (PESEL: 09876543210)</option>
+            </select>
+          </label>
+
+          <label class="form-control w-full">
+            <div class="label"><span class="label-text font-medium">Doctor</span></div>
+
+            <!--            <select [class.select-error]="visitForm.get('doctorId')?.invalid && visitForm.get('doctorId')?.touched"-->
+            <select
+              formControlName="doctorId" class="select select-bordered w-full">
+              <option value="" disabled selected>Select a doctor...</option>
+              <option value="1">Dr. Gregory House (Diagnostyka)</option>
+              <option value="2">Dr. John Dorian (Internista)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card bg-base-100 shadow-sm border border-base-200">
+      <div class="card-body">
+        <h3 class="card-title text-lg border-b border-base-200 pb-2 mb-4">Schedule</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="form-control w-full">
+            <div class="label"><span class="label-text font-medium">Visit Date</span></div>
+            <!--            <input [class.input-error]="visitForm.get('visitDate')?.invalid && visitForm.get('visitDate')?.touched"-->
+            <input
+              type="date" formControlName="visitDate" class="input input-bordered w-full"/>
+          </label>
+
+          <label class="form-control w-full">
+            <div class="label"><span class="label-text font-medium">Visit Time</span></div>
+            <!--            <input [class.input-error]="visitForm.get('visitTime')?.invalid && visitForm.get('visitTime')?.touched"-->
+            <input
+              type="time" formControlName="visitTime" class="input input-bordered w-full"/>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card bg-base-100 shadow-sm border border-base-200">
+      <div class="card-body">
+        <h3 class="card-title text-lg border-b border-base-200 pb-2 mb-4">Additional Information</h3>
+
+        <label class="form-control w-full">
+          <div class="label">
+            <span class="label-text font-medium">
+              Initial Symptoms / Reason for Visit
+              <span class="label-text-alt text-base-content/50 italic">(optional)</span>
+            </span>
+          </div>
+          <textarea formControlName="reason"
+                    class="textarea textarea-bordered h-24 w-full"
+                    placeholder="Briefly describe the reason for the visit..."></textarea>
+        </label>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-4 mt-6">
+      <button type="button" class="btn btn-ghost" routerLink="/visit">Cancel</button>
+
+      <!--      <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">-->
+      <button type="submit" class="btn btn-primary">
+        <!--        <span *ngIf="isSubmitting" class="loading loading-spinner loading-sm"></span>-->
+        <span class="loading loading-spinner loading-sm"></span>
+        Schedule Visit
+      </button>
+    </div>
+
+  </form>
+</div>

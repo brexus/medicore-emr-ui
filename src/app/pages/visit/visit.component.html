@@ -1,55 +1,35 @@
-<div class="container mx-auto p-4">
-  <div class="mb-6 grid col-span-2 grid-flow-col justify-between items-center">
-    <div class="flex flex-col items-start">
-      <h2 class="text-2xl font-bold">Daily visits</h2>
-      <p class="text-gray-500 mt-1">Information about today's patient visits.</p>
-    </div>
-    <button routerLink="/visit/new" class="btn btn-primary">Add visit</button>
-  </div>
+<div class="w-full max-w-[900px] mx-auto p-6">
+  <app-header title="Today's visits">
+    <button routerLink="/visit/new" class="btn btn-sm btn-primary">
+      <lucide-icon name="calendar-plus"/>
+      Add
+    </button>
+  </app-header>
 
-  <div class="visits-list space-y-4">
+  <div class="space-y-4">
     <div *ngFor="let visit of visitList"
          class="visit-card p-4 rounded-lg shadow border-l-4 flex justify-between items-center transition-all"
-         [ngClass]="getStatusClass(visit.status)">
-      <!--    <div class="visit-card p-4 rounded-lg shadow border-l-4 flex justify-between items-center transition-all">-->
-
-      <div class="info">
+         [ngClass]="getStatusClass(visit.status)"
+    >
+      <div class="flex flex-col gap-1 w-full">
         <div class="text-xl font-bold font-mono text-gray-700">
           {{ visit.visitDate | date:'HH:mm' }}
         </div>
         <div class="text-lg">
           {{ visit.patient.firstName }} {{ visit.patient.lastName }}
         </div>
-        <!--        <span class="text-xs font-bold uppercase tracking-wide"-->
-        <!--              [ngClass]="{-->
-        <!--                'text-blue-600': visit.status === 'IN_PROGRESS',-->
-        <!--                'text-green-600': visit.status === 'FINISHED',-->
-        <!--                'text-gray-500': visit.status === 'PENDING'-->
-        <!--              }">-->
         <span class="text-xs font-bold uppercase tracking-wide">
           {{ visit.status }}
         </span>
       </div>
 
-      <div class="actions flex gap-2">
-
-        <!--        <button *ngIf="visit.status === 'PENDING'"-->
-        <!--                (click)="updateStatus(visit, 'IN_PROGRESS')"-->
-        <!--                class="btn btn-primary">-->
-        <button class="btn btn-primary">
-          Wezwij
-        </button>
-
-
-
-        <!--        <button *ngIf="visit.status === 'FINISHED'"-->
-        <!--                (click)="updateStatus(visit, 'PENDING')"-->
-        <!--                class="btn btn-outline-secondary btn-sm">-->
-        <a routerLink="/visit/{{visit.id}}" class="btn btn-outline-secondary">
-          Details
+      <div>
+        <a routerLink="/visit/{{visit.id}}" class="btn btn-outline btn-sm w-fit flex-nowrap">
+          <lucide-icon name="eye" class="w-5"/>
+          Open
         </a>
-
       </div>
+
     </div>
 
     <div *ngIf="visitList.length === 0" class="text-center text-gray-500 mt-10">

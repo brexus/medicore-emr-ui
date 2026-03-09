@@ -1,12 +1,42 @@
 <div class="container mx-auto p-4 lg:p-8" *ngIf="visit">
+  <app-header title="Details about visit nr {{ visit.id }}">
+    <app-go-back-button/>
+  </app-header>
 
-  <div class="flex items-center gap-4 mb-8">
-    <app-go-back-button label="Back" customLink="/visit"></app-go-back-button>
-    <h2 class="text-3xl font-bold text-base-content">Details about visit nr {{ visit.id }}</h2>
-  </div>
 
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="flex flex-col gap-6 lg:col-span-1">
+
+      <div class="card bg-base-100 shadow-sm border border-base-200">
+        <div class="card-body">
+          <h3 class="card-title text-lg border-b border-base-200 pb-2">Visit details</h3>
+          <div class="flex flex-col gap-2 mt-2 text-base-content/80">
+            <p><span class="font-semibold text-base-content">Data:</span> {{ visit.visitDate | date:'dd.MM.yyyy' }}</p>
+            <p><span class="font-semibold text-base-content">Time:</span> {{ visit.visitDate | date:'HH:mm' }}</p>
+            <div class="form-control w-full mt-1 p-3 bg-base-200/50 rounded-lg border border-base-200">
+              <label class="pb-1">
+                <span class="font-semibold text-base-content">Status:</span>
+              </label>
+              <div class="flex gap-2">
+                <select class="select select-bordered select-sm flex-grow font-semibold text-base-content"
+                        [formControl]="statusControl">
+                  <option value="SCHEDULED">📅 Scheduled</option>
+                  <option value="IN_PROGRESS">🩺 In progress</option>
+                  <option value="COMPLETED">✅ Completed</option>
+                  <option value="CANCELED">❌ Canceled</option>
+                </select>
+                <button class="btn btn-sm btn-primary" (click)="changeVisitStatus()">
+                  <lucide-icon name="save"/>
+                </button>
+              </div>
+            </div>
+
+            <p><span class="font-semibold text-base-content">Reason of visit:</span> {{ visit.reason ?? "" }}</p>
+
+          </div>
+        </div>
+      </div>
+
 
       <div class="card bg-base-100 shadow-sm border border-base-200">
         <div class="card-body">
@@ -26,42 +56,11 @@
             </p>
           </div>
 
-          <div class="card-actions w-full mt-4 pt-4 border-t border-base-200">
+          <div class="card-actions w-full mt-4 pt-4">
             <a [routerLink]="['/patient', visit.patient.id]" class="btn btn-outline btn-sm w-full gap-2">
               <lucide-icon name="user" class="w-4 h-4"></lucide-icon>
               View full profile
             </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card bg-base-100 shadow-sm border border-base-200">
-        <div class="card-body">
-          <h3 class="card-title text-lg border-b border-base-200 pb-2">Visit details</h3>
-          <div class="flex flex-col gap-2 mt-2 text-base-content/80">
-            <p><span class="font-semibold text-base-content">Data:</span> {{ visit.visitDate | date:'dd.MM.yyyy' }}</p>
-            <p><span class="font-semibold text-base-content">Time:</span> {{ visit.visitDate | date:'HH:mm' }}</p>
-            <div class="form-control w-full mt-1 p-3 bg-base-200/50 rounded-lg border border-base-200">
-              <label class="pb-1">
-                <span class="font-semibold text-base-content">Status:</span>
-              </label>
-              <div class="flex gap-2">
-                <select class="select select-bordered select-sm flex-grow font-semibold text-base-content" [formControl]="statusControl">
-                  <option value="SCHEDULED">📅 Scheduled</option>
-                  <option value="IN_PROGRESS">🩺 In progress</option>
-                  <option value="COMPLETED">✅ Completed</option>
-                  <option value="CANCELED">❌ Canceled</option>
-                </select>
-                <button class="btn btn-sm btn-primary" (click)="changeVisitStatus()">
-                  <lucide-icon name="save"/>
-                </button>
-              </div>
-            </div>
-
-<!--            <div class="mt-4 p-3 bg-base-200 rounded-lg">-->
-<!--              <span class="block font-semibold text-base-content text-sm mb-1">Objawy przy rejestracji:</span>-->
-<!--              <span class="italic text-sm"></span>-->
-<!--            </div>-->
           </div>
         </div>
       </div>
