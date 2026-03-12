@@ -1,0 +1,117 @@
+<div class="container mx-auto p-4 lg:p-8">
+  <app-header title="Details about visit nr {{ visit?.id }}">
+    <app-go-back-button/>
+  </app-header>
+
+  <app-fetching-data *ngIf="isLoadingVisitDetails"/>
+
+  <div *ngIf="!isLoadingVisitDetails" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="flex flex-col gap-6 lg:col-span-1">
+
+      <div class="card bg-base-100 shadow-sm border border-base-200">
+        <div class="card-body">
+          <h3 class="card-title text-lg border-b border-base-200 pb-2">Visit details</h3>
+          <div class="flex flex-col gap-2 mt-2 text-base-content/80">
+            <p><span class="font-semibold text-base-content">Data:</span> {{ visit.visitDate | date:'dd.MM.yyyy' }}</p>
+            <p><span class="font-semibold text-base-content">Time:</span> {{ visit.visitDate | date:'HH:mm' }}</p>
+            <div class="form-control w-full mt-1 p-3 bg-base-200/50 rounded-lg border border-base-200">
+              <label class="pb-1">
+                <span class="font-semibold text-base-content">Status:</span>
+              </label>
+              <div class="flex gap-2">
+                <select class="select select-bordered select-sm flex-grow font-semibold text-base-content"
+                        [formControl]="statusControl">
+                  <option value="SCHEDULED">📅 Scheduled</option>
+                  <option value="IN_PROGRESS">🩺 In progress</option>
+                  <option value="COMPLETED">✅ Completed</option>
+                  <option value="CANCELED">❌ Canceled</option>
+                </select>
+                <button class="btn btn-sm btn-primary" (click)="changeVisitStatus()" [disabled]="isLoadingStatus">
+                  <lucide-icon name="save" [ngClass]="isLoadingStatus ? 'hidden' : 'flex'"/>
+                  <span
+                    class="loading loading-spinner loading-sm text-white"
+                    [ngClass]="!isLoadingStatus ? 'hidden' : 'flex'"
+                  ></span>
+                </button>
+              </div>
+            </div>
+
+            <p><span class="font-semibold text-base-content">Reason of visit:</span> {{ visit.reason ?? "" }}</p>
+
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card bg-base-100 shadow-sm border border-base-200">
+        <div class="card-body">
+          <h3 class="card-title text-lg border-b border-base-200 pb-2">Patient data</h3>
+          <div class="flex flex-col gap-2 mt-2 text-base-content/80">
+            <p><span
+              class="font-semibold text-base-content">Patient:</span> {{ visit.patient.firstName }} {{ visit.patient.lastName }}
+            </p>
+            <p><span class="font-semibold text-base-content">PESEL:</span> {{ visit.patient.pesel }}</p>
+            <p><span class="font-semibold text-base-content">Date of birth:</span> {{ visit.patient.dateOfBirth }}</p>
+            <p>
+              <span class="font-semibold text-base-content">Gender: </span>
+              <span class="badge badge-outline"
+                    [ngClass]="visit.patient.gender === 'MALE' ? 'badge-info' : 'badge-secondary'">
+                {{ visit.patient.gender }}
+              </span>
+            </p>
+          </div>
+
+          <div class="card-actions w-full mt-4 pt-4">
+            <a [routerLink]="['/patient', visit.patient.id]" class="btn btn-outline btn-sm w-full gap-2">
+              <lucide-icon name="user" class="w-4 h-4"></lucide-icon>
+              View full profile
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="lg:col-span-2 flex flex-col">
+
+      <div class="card bg-base-100 shadow-sm border border-base-200 h-full">
+        <form [formGroup]="medicalRecordForm" class="card-body flex flex-col h-full">
+          <h2 class="card-title text-xl pt-2 pb-4 border-b border-base-200">Medical records</h2>
+
+          <h3 class="card-title text-base pt-2 pb-2">Symptoms:</h3>
+          <textarea
+            class="textarea textarea-bordered textarea-md w-full flex-grow font-sans resize-y min-h-[100px]"
+            placeholder="Symptoms..." formControlName="symptoms"></textarea>
+
+          <h3 class="card-title text-base pt-4 pb-2">Physical examination</h3>
+          <textarea
+            class="textarea textarea-bordered textarea-md w-full flex-grow font-sans resize-y min-h-[100px]"
+            placeholder="Physical examination..." formControlName="physicalExamination"></textarea>
+
+          <h3 class="card-title text-base pt-4 pb-2">Diagnosis</h3>
+          <textarea
+            class="textarea textarea-bordered textarea-md w-full flex-grow font-sans resize-y min-h-[100px]"
+            placeholder="Diagnosis..." formControlName="diagnosis"></textarea>
+
+          <h3 class="card-title text-base pt-4 pb-2">Recommendations</h3>
+          <textarea
+            class="textarea textarea-bordered textarea-md w-full flex-grow font-sans resize-y min-h-[100px]"
+            placeholder="Recommendations..." formControlName="recommendations"></textarea>
+
+
+          <div class="card-actions justify-end mt-6 pt-4 border-t border-base-200">
+            <button class="btn btn-primary" (click)="upsertMedicalRecords()" [disabled]="isLoadingMedicalRecords">
+              <lucide-icon name="save" [ngClass]="isLoadingMedicalRecords ? 'hidden' : 'flex'"/>
+              <span
+                class="loading loading-spinner loading-sm text-white"
+                [ngClass]="!isLoadingMedicalRecords ? 'hidden' : 'flex'"
+              ></span>
+              Save notes
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

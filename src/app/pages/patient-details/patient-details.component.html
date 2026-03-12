@@ -1,46 +1,39 @@
-<div class="p-6 max-w-7xl mx-auto">
-  <div class="mb-6 grid col-span-2 grid-flow-col justify-between items-center">
-    <div class="flex flex-col items-start">
-      <h2 class="text-2xl font-bold">Patient Details</h2>
-      <p class="text-gray-500 mt-1">Detailed information about the patient and their medical record.</p>
-    </div>
-    <app-go-back-button customLink="/patient" label="Back to patients list" customClasses="mb-3"/>
-  </div>
+<div class="p-6 max-w-7xl mx-auto flex flex-col">
+  <app-header title="Patient Details">
+    <app-go-back-button />
+  </app-header>
 
-  <div *ngIf="isLoading" class="flex flex-col justify-center items-center py-20">
-    <span class="loading loading-spinner loading-lg text-primary"></span>
-    <p class="mt-4 text-gray-500">Pobieranie karty pacjenta...</p>
-  </div>
+  <app-fetching-data *ngIf="isLoading"/>
 
-  <div *ngIf="!isLoading && patient" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
+  <div *ngIf="!isLoading && patientDetails" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     <div class="card bg-base-100 shadow-sm border border-base-200">
       <div class="card-body">
         <h3 class="card-title text-lg border-b border-base-200 pb-2 mb-2">
-          📋 Dane Podstawowe
+          Basic Information
         </h3>
         <div class="space-y-4 mt-2">
           <div class="flex flex-col">
-            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">System ID:</span>
-            <span class="font-mono tracking-wide">{{ patient.id }}</span>
+            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">System ID</span>
+            <span class="font-mono">{{ patientDetails.patient.id }}</span>
           </div>
           <div class="flex flex-col">
-            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Imię i nazwisko</span>
-            <span class="font-medium text-lg">{{ patient.firstName }} {{ patient.lastName }}</span>
+            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Full name</span>
+            <span
+              class="">{{ patientDetails.patient.firstName }} {{ patientDetails.patient.lastName }}</span>
           </div>
 
           <div class="flex flex-col">
-            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Numer PESEL</span>
-            <span class="font-mono tracking-wide">{{ patient.pesel }}</span>
+            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">PESEL</span>
+            <span class="font-mono tracking-wide">{{ patientDetails.patient.pesel }}</span>
           </div>
           <div class="grid grid-cols-2 gap-4">
             <div class="flex flex-col">
-              <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Data urodzenia</span>
-              <span>{{ patient.dateOfBirth || 'Brak' }}</span>
+              <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Date of birth</span>
+              <span>{{ patientDetails.patient.dateOfBirth || 'Brak' }}</span>
             </div>
             <div class="flex flex-col">
-              <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Płeć</span>
-              <span>{{ patient.gender === 'MALE' ? 'Mężczyzna' : 'Kobieta' }}</span>
+              <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Gender</span>
+              <span>{{ patientDetails.patient.gender === 'MALE' ? 'Male' : 'Female' }}</span>
             </div>
           </div>
         </div>
@@ -50,16 +43,16 @@
     <div class="card bg-base-100 shadow-sm border border-base-200">
       <div class="card-body">
         <h3 class="card-title text-lg border-b border-base-200 pb-2 mb-2">
-          📞 Dane Kontaktowe
+          Contact details
         </h3>
         <div class="space-y-4 mt-2">
           <div class="flex flex-col">
-            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Numer telefonu</span>
-            <span class="font-medium">{{ patient.phoneNumber || 'Brak numeru' }}</span>
+            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Phone</span>
+            <span class="">{{ patientDetails.patient.phoneNumber || 'Brak numeru' }}</span>
           </div>
           <div class="flex flex-col">
-            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Adres E-mail</span>
-            <span>{{ patient.email || 'Brak adresu e-mail' }}</span>
+            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">E-mail</span>
+            <span>{{ patientDetails.patient.email || 'Brak adresu e-mail' }}</span>
           </div>
         </div>
       </div>
@@ -68,26 +61,26 @@
     <div class="card bg-base-100 shadow-sm border border-base-200">
       <div class="card-body">
         <h3 class="card-title text-lg border-b border-base-200 pb-2 mb-2">
-          🏠 Adres Zamieszkania
+          Address
         </h3>
 
-        <div *ngIf="patient.address; else noAddress" class="space-y-4 mt-2">
+        <div *ngIf="patientDetails.patient.address; else noAddress" class="space-y-4 mt-2">
           <div class="flex flex-col">
-            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Ulica i numer</span>
-            <span class="font-medium">
-              {{ patient.address.street }} {{ patient.address.buildingNumber }}
+            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Street and numbers</span>
+            <span class="">
+              {{ patientDetails.patient.address.street }} {{ patientDetails.patient.address.buildingNumber }}
               <ng-container
-                *ngIf="patient.address.apartmentNumber">/ {{ patient.address.apartmentNumber }}</ng-container>
+                *ngIf="patientDetails.patient.address.apartmentNumber">/ {{ patientDetails.patient.address.apartmentNumber }}</ng-container>
             </span>
           </div>
           <div class="flex flex-col">
             <span
-              class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Kod pocztowy i miasto</span>
-            <span>{{ patient.address.zipCode }} {{ patient.address.city }}</span>
+              class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Zip code and city</span>
+            <span>{{ patientDetails.patient.address.zipCode }} {{ patientDetails.patient.address.city }}</span>
           </div>
           <div class="flex flex-col">
-            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Kraj</span>
-            <span>{{ patient.address.country }}</span>
+            <span class="text-xs text-base-content/60 uppercase font-semibold tracking-wider">Country</span>
+            <span>{{ patientDetails.patient.address.country }}</span>
           </div>
         </div>
 
@@ -99,6 +92,43 @@
 
       </div>
     </div>
+  </div>
+
+  <div *ngIf="!isLoading && patientDetails" class="w-full max-w-[800px] mx-auto mt-6">
+    <h2 class="text-lg font-bold mb-6">History of visits</h2>
+    <table class="table table-zebra w-full">
+      <thead>
+      <tr class="bg-base-200 text-base">
+        <th>ID</th>
+        <th>Date</th>
+        <th>Doctor</th>
+        <th>Status</th>
+        <th>Details</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let visit of patientDetails.visits" class="h-[60px]">
+        <th>{{ visit.id }}</th>
+        <td>{{ visit.visitDate | date: 'dd-MM-YYYY, HH:mm' }}</td>
+        <td>{{ visit.doctorFullName }}</td>
+        <td>{{ visit.status }}</td>
+        <td>
+          <a routerLink="/visit/{{visit.id}}" class="btn btn-outline btn-sm w-fit gap-1">
+            <lucide-icon class="w-4" name="eye"></lucide-icon>
+            Open
+          </a>
+        </td>
+      </tr>
+
+      <!--      <tr *ngIf="patient.visits.length === 0">-->
+      <!--        <td colspan="4" class="text-center py-10 text-gray-500">-->
+      <!--          Brak wizyt przypisanych do tego pacjenta.-->
+      <!--        </td>-->
+      <!--      </tr>-->
+
+      </tbody>
+    </table>
 
   </div>
 </div>

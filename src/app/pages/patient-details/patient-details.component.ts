@@ -1,6 +1,6 @@
 import {Component} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
-import {PatientResponse} from "../../../../../medicore-common-lib-ui/dist/clinic-models";
+import {PatientDetails, PatientResponse} from "../../../../../medicore-common-lib-ui/dist/clinic-models";
 import {PatientService} from "../../services/patient.service";
 
 @Component({
@@ -11,7 +11,7 @@ import {PatientService} from "../../services/patient.service";
 export class PatientDetailsComponent {
 
   isLoading: boolean = true;
-  patient?: PatientResponse;
+  patientDetails?: PatientDetails;
 
   constructor(private patientService: PatientService, private route: ActivatedRoute) {
   }
@@ -21,17 +21,16 @@ export class PatientDetailsComponent {
 
     if (idParam) {
       const patientId = parseInt(idParam);
-      this.fetchPatientData(patientId);
+      this.fetchPatientDetails(patientId);
     }
-
   }
 
-  fetchPatientData(id: number) {
+  fetchPatientDetails(id: number) {
     this.isLoading = true;
 
-    this.patientService.getPatientById(id).subscribe({
-      next: (data: PatientResponse) => {
-        this.patient = data;
+    this.patientService.getPatientDetailsById(id).subscribe({
+      next: (data: PatientDetails) => {
+        this.patientDetails = data;
         this.isLoading = false;
       },
       error: (err) => {
@@ -39,7 +38,6 @@ export class PatientDetailsComponent {
         this.isLoading = false;
       }
     });
-
   }
 
 }

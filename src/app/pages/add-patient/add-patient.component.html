@@ -1,19 +1,7 @@
 <div class="p-6 max-w-4xl mx-auto">
-<!--  <div class="mb-8">-->
-<!--    <app-go-back-button customLink="/patient" label="Back to patients list" customClasses="mb-3" />-->
-<!--    <h2 class="text-2xl font-bold">Add new patient</h2>-->
-<!--    <p class="text-gray-500 mt-1">Fill out the form below to register a patient in the system.</p>-->
-<!--  </div>-->
-
-  <div class="mb-6 grid col-span-2 grid-flow-col justify-between items-center">
-    <div class="flex flex-col items-start">
-      <h2 class="text-2xl font-bold">Patient Details</h2>
-      <p class="text-gray-500 mt-1">Detailed information about the patient and their medical record.</p>
-    </div>
-    <app-go-back-button customLink="/patient" label="Back to patients list"/>
-  </div>
-
-
+  <app-header title="Add new patient">
+    <app-go-back-button />
+  </app-header>
 
   <form [formGroup]="patientForm" (ngSubmit)="onSubmit()" class="space-y-6">
 
