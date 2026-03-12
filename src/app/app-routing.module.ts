@@ -8,6 +8,7 @@ import {PatientDetailsComponent} from "./pages/patient-details/patient-details.c
 import {AddPatientComponent} from "./pages/add-patient/add-patient.component";
 import {VisitComponent} from "./pages/visit/visit.component";
 import {VisitDetailsComponent} from "./pages/visit-details/visit-details.component";
+import {AddVisitComponent} from "./pages/add-visit/add-visit.component";
 
 const routes: Routes = [
   {
@@ -19,6 +20,7 @@ const routes: Routes = [
       {path: 'patient/new', component: AddPatientComponent},
       {path: 'patient/:id', component: PatientDetailsComponent},
       {path: 'visit', component: VisitComponent},
+      {path: 'visit/new', component: AddVisitComponent},
       {path: 'visit/:id', component: VisitDetailsComponent},
       {path: 'order', component: OrderComponent},
       {path: '', redirectTo: 'dashboard', pathMatch: 'full'},

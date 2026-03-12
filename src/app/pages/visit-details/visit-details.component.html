@@ -1,10 +1,11 @@
-<div class="container mx-auto p-4 lg:p-8" *ngIf="visit">
-  <app-header title="Details about visit nr {{ visit.id }}">
+<div class="container mx-auto p-4 lg:p-8">
+  <app-header title="Details about visit nr {{ visit?.id }}">
     <app-go-back-button/>
   </app-header>
 
+  <app-fetching-data *ngIf="isLoadingVisitDetails"/>
 
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <div *ngIf="!isLoadingVisitDetails" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="flex flex-col gap-6 lg:col-span-1">
 
       <div class="card bg-base-100 shadow-sm border border-base-200">
@@ -25,8 +26,12 @@
                   <option value="COMPLETED">✅ Completed</option>
                   <option value="CANCELED">❌ Canceled</option>
                 </select>
-                <button class="btn btn-sm btn-primary" (click)="changeVisitStatus()">
-                  <lucide-icon name="save"/>
+                <button class="btn btn-sm btn-primary" (click)="changeVisitStatus()" [disabled]="isLoadingStatus">
+                  <lucide-icon name="save" [ngClass]="isLoadingStatus ? 'hidden' : 'flex'"/>
+                  <span
+                    class="loading loading-spinner loading-sm text-white"
+                    [ngClass]="!isLoadingStatus ? 'hidden' : 'flex'"
+                  ></span>
                 </button>
               </div>
             </div>
@@ -95,8 +100,12 @@
 
 
           <div class="card-actions justify-end mt-6 pt-4 border-t border-base-200">
-            <button class="btn btn-primary" (click)="upsertMedicalRecords()">
-              <lucide-icon name="save" class="w-5"/>
+            <button class="btn btn-primary" (click)="upsertMedicalRecords()" [disabled]="isLoadingMedicalRecords">
+              <lucide-icon name="save" [ngClass]="isLoadingMedicalRecords ? 'hidden' : 'flex'"/>
+              <span
+                class="loading loading-spinner loading-sm text-white"
+                [ngClass]="!isLoadingMedicalRecords ? 'hidden' : 'flex'"
+              ></span>
               Save notes
             </button>
           </div>
@@ -105,8 +114,4 @@
       </div>
     </div>
   </div>
-</div>
-
-<div class="flex justify-center items-center h-64" *ngIf="!visit">
-  <span class="loading loading-spinner loading-lg text-primary"></span>
 </div>

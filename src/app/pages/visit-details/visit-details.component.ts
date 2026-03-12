@@ -2,12 +2,12 @@ import {Component, OnInit} from '@angular/core';
 import {
   MedicalRecordRequest,
   MedicalRecordResponse,
-  VisitResponse, VisitStatusEnum
+  VisitResponse,
+  VisitStatusEnum
 } from "../../../../../medicore-common-lib-ui/dist/clinic-models";
 import {ActivatedRoute} from "@angular/router";
 import {VisitService} from "../../services/visit.service";
 import {FormControl, FormGroup} from "@angular/forms";
-import {EnumValue} from "@angular/compiler-cli/src/ngtsc/partial_evaluator";
 
 @Component({
   selector: 'app-visit-details',
@@ -17,6 +17,10 @@ import {EnumValue} from "@angular/compiler-cli/src/ngtsc/partial_evaluator";
 export class VisitDetailsComponent implements OnInit {
   visitId!: number;
   visit?: VisitResponse;
+
+  isLoadingVisitDetails: boolean = false;
+  isLoadingStatus: boolean = false;
+  isLoadingMedicalRecords: boolean = false;
 
   statusControl = new FormControl('');
 
@@ -36,6 +40,8 @@ export class VisitDetailsComponent implements OnInit {
   }
 
   private fetchVisitDetails(): void {
+    this.isLoadingVisitDetails = true;
+
     this.visitService.getVisitById(this.visitId).subscribe({
       next: (visit) => {
         this.visit = visit;
@@ -45,16 +51,19 @@ export class VisitDetailsComponent implements OnInit {
         if (visit.medicalRecord) {
           this.medicalRecordForm.patchValue(visit.medicalRecord);
         }
-
+        this.isLoadingVisitDetails = false;
       },
       error: (err) => {
         console.error('Error fetching visit details:', err);
+        this.isLoadingVisitDetails = false;
       }
     })
   }
 
   public upsertMedicalRecords(): void {
     if (!this.visit) return;
+
+    this.isLoadingMedicalRecords = true;
 
     const reqData: MedicalRecordRequest = {
       visitId: this.visitId,
@@ -67,11 +76,12 @@ export class VisitDetailsComponent implements OnInit {
     this.visitService.upsertMedicalNotes(reqData).subscribe({
       next: (upsertedRecord: MedicalRecordResponse) => {
         this.visit.medicalRecord = upsertedRecord;
-
-        console.log('Medical notes updated successfully!');
+        console.log('Upserted medical record:', upsertedRecord);
+        this.isLoadingMedicalRecords = false;
       },
       error: (err: any) => {
         console.error('Error updating medical notes:', err);
+        this.isLoadingMedicalRecords = false;
       }
     });
   }
@@ -80,13 +90,16 @@ export class VisitDetailsComponent implements OnInit {
     const newStatus: VisitStatusEnum = this.statusControl.value as VisitStatusEnum;
     if (!newStatus || !this.visit) return;
 
+    this.isLoadingStatus = true;
+
     this.visitService.changeVisitStatus(this.visitId, newStatus).subscribe({
       next: (updatedVisit: VisitResponse) => {
         this.visit.status = newStatus;
-        console.log(`Visit status changed to ${newStatus} successfully!`);
+        this.isLoadingStatus = false;
       },
       error: (err: any) => {
         console.error('Error changing visit status:', err);
+        this.isLoadingStatus = false;
       }
     });
   }

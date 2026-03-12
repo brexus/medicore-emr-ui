@@ -9,28 +9,71 @@
       <div class="card-body">
         <h3 class="card-title text-lg border-b border-base-200 pb-2 mb-4">Participants</h3>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <label class="form-control w-full">
-            <div class="label"><span class="label-text font-medium">Patient</span></div>
-            <!--            <select [class.select-error]="visitForm.get('patientId')?.invalid && visitForm.get('patientId')?.touched"-->
-            <select formControlName="patientId" class="select select-bordered w-full">
-              <option value="" disabled selected>Select a patient...</option>
-              <option value="1">Jan Kowalski (PESEL: 12345678901)</option>
-              <option value="2">Anna Nowak (PESEL: 09876543210)</option>
-            </select>
-          </label>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 items-start">
 
-          <label class="form-control w-full">
-            <div class="label"><span class="label-text font-medium">Doctor</span></div>
+          <div class="flex flex-col gap-2">
+            <label class="form-control w-full">
+              <div class="label"><span class="label-text font-medium">Patient (PESEL)</span></div>
+              <div class="join w-full">
+                <input type="text" formControlName="patientPeselSearch" class="input input-bordered join-item w-full" placeholder="Enter 11 digits..."/>
+                <button type="button" class="btn btn-primary join-item" (click)="getPatientByPesel()">
+                  <lucide-icon name="search" class="w-5 h-5" />
+                </button>
+              </div>
+            </label>
+          </div>
 
-            <!--            <select [class.select-error]="visitForm.get('doctorId')?.invalid && visitForm.get('doctorId')?.touched"-->
-            <select
-              formControlName="doctorId" class="select select-bordered w-full">
-              <option value="" disabled selected>Select a doctor...</option>
-              <option value="1">Dr. Gregory House (Diagnostyka)</option>
-              <option value="2">Dr. John Dorian (Internista)</option>
-            </select>
-          </label>
+          <div class="flex flex-col justify-center h-full mt-0 md:mt-4">
+            <div *ngIf="foundPatient" class="alert alert-success shadow-sm p-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <div>
+                <h3 class="font-bold">{{ foundPatient.firstName }} {{ foundPatient.lastName }}</h3>
+                <p class="text-xs">PESEL: {{ foundPatient.pesel }} | Gender: {{ foundPatient.gender }}</p>
+              </div>
+            </div>
+            <div *ngIf="!foundPatient" class="text-xs text-base-content/40 italic flex items-center h-full">
+              Patient details will appear here...
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label class="form-control w-full">
+              <div class="label"><span class="label-text font-medium">Doctor (Name)</span></div>
+              <div class="join w-full">
+                <input type="text" formControlName="doctorNameSearch" class="input input-bordered join-item w-full" placeholder="Enter name..."/>
+                <button type="button" class="btn btn-primary join-item" (click)="searchDoctorsByName()">
+                  <lucide-icon name="search" class="w-5 h-5" />
+                </button>
+              </div>
+            </label>
+          </div>
+
+          <div class="flex flex-col justify-start h-full mt-0 md:mt-4">
+
+            <ul *ngIf="foundDoctors?.length && !selectedDoctor" class="menu bg-base-200 w-full rounded-box shadow-sm max-h-48 overflow-y-auto flex-nowrap p-2">
+              <li class="menu-title px-2 py-1 text-xs">Select a doctor:</li>
+              <li *ngFor="let doc of foundDoctors">
+                <a (click)="selectDoctor(doc)" class="flex flex-col items-start gap-0 py-2">
+                  <span class="font-bold">{{ doc.firstName }} {{ doc.lastName }}</span>
+                  <span class="text-xs text-base-content/70">Spec: {{ doc.specialization }} | License: {{ doc.licenseNumber }}</span>
+                </a>
+              </li>
+            </ul>
+
+            <div *ngIf="selectedDoctor" class="alert alert-info shadow-sm p-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <div class="flex-1">
+                <h3 class="font-bold">{{ selectedDoctor.firstName }} {{ selectedDoctor.lastName }}</h3>
+                <p class="text-xs">{{ selectedDoctor.specialization }}</p>
+              </div>
+              <button type="button" class="btn btn-xs btn-ghost btn-circle" (click)="clearDoctorSelection()">✕</button>
+            </div>
+
+            <div *ngIf="!foundDoctors?.length && !selectedDoctor" class="text-xs text-base-content/40 italic flex items-center h-full">
+              Doctor search results will appear here...
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
@@ -41,17 +84,13 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <label class="form-control w-full">
-            <div class="label"><span class="label-text font-medium">Visit Date</span></div>
-            <!--            <input [class.input-error]="visitForm.get('visitDate')?.invalid && visitForm.get('visitDate')?.touched"-->
-            <input
-              type="date" formControlName="visitDate" class="input input-bordered w-full"/>
+            <div class="label"><span class="label-text font-medium">Date</span></div>
+            <input type="date" formControlName="visitDate" class="input input-bordered w-full"/>
           </label>
 
           <label class="form-control w-full">
-            <div class="label"><span class="label-text font-medium">Visit Time</span></div>
-            <!--            <input [class.input-error]="visitForm.get('visitTime')?.invalid && visitForm.get('visitTime')?.touched"-->
-            <input
-              type="time" formControlName="visitTime" class="input input-bordered w-full"/>
+            <div class="label"><span class="label-text font-medium">Time</span></div>
+            <input type="time" formControlName="visitTime" class="input input-bordered w-full"/>
           </label>
         </div>
       </div>
@@ -76,13 +115,11 @@
     </div>
 
     <div class="flex justify-end gap-4 mt-6">
-      <button type="button" class="btn btn-ghost" routerLink="/visit">Cancel</button>
-
-      <!--      <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">-->
-      <button type="submit" class="btn btn-primary">
-        <!--        <span *ngIf="isSubmitting" class="loading loading-spinner loading-sm"></span>-->
-        <span class="loading loading-spinner loading-sm"></span>
-        Schedule Visit
+      <button type="button" class="btn btn-outline" routerLink="/visit">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
+        <span *ngIf="isSubmitting" class="loading loading-spinner loading-sm"></span>
+        <lucide-icon name="save" class="w-5 h-5" *ngIf="!isSubmitting"/>
+        Save visit
       </button>
     </div>
 

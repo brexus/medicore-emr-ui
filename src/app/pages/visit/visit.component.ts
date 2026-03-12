@@ -19,7 +19,6 @@ export class VisitComponent {
   }
 
   getStatusClass(status: string): string {
-
     switch (status) {
       case 'SCHEDULED':
         return 'bg-gray-100 text-gray-800';

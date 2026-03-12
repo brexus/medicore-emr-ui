@@ -3,7 +3,7 @@ import {HttpClient} from "@angular/common/http";
 import {
   MedicalRecordRequest,
   MedicalRecordResponse,
-  VisitBasicResponse,
+  VisitBasicResponse, VisitRequest,
   VisitResponse
 } from "../../../../medicore-common-lib-ui/dist/clinic-models";
 import {environment} from '../../environments/environment';
@@ -36,6 +36,10 @@ export class VisitService {
         status: newStatus
       }
     });
+  }
+
+  createVisit(visitRequest: VisitRequest) {
+    return this.http.post<VisitResponse>(`${this.apiUrl}`, visitRequest);
   }
 
 

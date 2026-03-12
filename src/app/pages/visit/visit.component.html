@@ -6,7 +6,9 @@
     </button>
   </app-header>
 
-  <div class="space-y-4">
+  <app-fetching-data *ngIf="isLoading" />
+
+  <div *ngIf="!isLoading" class="space-y-4">
     <div *ngFor="let visit of visitList"
          class="visit-card p-4 rounded-lg shadow border-l-4 flex justify-between items-center transition-all"
          [ngClass]="getStatusClass(visit.status)"
@@ -32,7 +34,7 @@
 
     </div>
 
-    <div *ngIf="visitList.length === 0" class="text-center text-gray-500 mt-10">
+    <div *ngIf="visitList.length === 0 && isLoading!" class="text-center text-gray-500 mt-10">
       No visits scheduled for today.
     </div>
 
