@@ -1,15 +1,19 @@
-import {Component} from '@angular/core';
-import {VisitService} from "../../services/visit.service";
-import {VisitBasicResponse} from "../../../../../medicore-common-lib-ui/dist/clinic-models";
+import {Component, OnInit} from '@angular/core';
+import {PageResponse, VisitBasicResponse} from 'clinic-models';
+import {VisitService} from '../../services/visit.service';
 
 @Component({
   selector: 'app-visit',
   templateUrl: './visit.component.html',
   styleUrl: './visit.component.scss'
 })
-export class VisitComponent {
-  visitList: VisitBasicResponse[] = [];
-  isLoading: boolean = true;
+export class VisitComponent implements OnInit {
+  public isLoading: boolean = true;
+  public visitList: VisitBasicResponse[] = [];
+  public pageNumber: number = 0;
+  public totalPages: number = 0;
+
+  private sizeNumber: number = 10;
 
   constructor(private visitService: VisitService) {
   }
@@ -18,7 +22,7 @@ export class VisitComponent {
     this.fetchTodayVisits();
   }
 
-  getStatusClass(status: string): string {
+  public getStatusClass(status: string): string {
     switch (status) {
       case 'SCHEDULED':
         return 'bg-gray-100 text-gray-800';
@@ -33,21 +37,35 @@ export class VisitComponent {
     }
   }
 
-  fetchTodayVisits(): void {
+  public nextPage(): void {
+    if (this.pageNumber < this.totalPages - 1) {
+      this.pageNumber++;
+      this.fetchTodayVisits();
+    }
+  }
+
+  public previousPage(): void {
+    if (this.pageNumber > 0) {
+      this.pageNumber--;
+      this.fetchTodayVisits();
+    }
+  }
+
+  private fetchTodayVisits(): void {
     this.isLoading = true;
-    this.visitService.getTodayVisits().subscribe({
-      next: (data) => {
-        console.log(data);
-        this.visitList = data;
+    this.visitService.getTodayVisits(this.pageNumber, this.sizeNumber).subscribe({
+      next: (data: PageResponse<VisitBasicResponse>) => {
+        this.totalPages = data.totalPages ?? 0;
+        this.visitList = data.content ?? [];
         this.isLoading = false;
       },
       error: (err) => {
         console.error('Error:', err);
+        this.visitList = [];
+        this.totalPages = 0;
         this.isLoading = false;
       }
     })
   }
 
-
-  protected readonly Date = Date;
 }

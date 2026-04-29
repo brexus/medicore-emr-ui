@@ -1,6 +1,6 @@
 <div class="p-6 max-w-4xl mx-auto">
   <app-header title="Add new patient">
-    <app-go-back-button />
+    <app-go-back-button/>
   </app-header>
 
   <form [formGroup]="patientForm" (ngSubmit)="onSubmit()" class="space-y-6">
@@ -88,7 +88,7 @@
       <div class="card-body">
         <h3 class="card-title text-lg border-b border-base-200 pb-2 mb-4">Residential Address</h3>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <label class="form-control w-full md:col-span-2">
             <div class="label">
               <span class="label-text font-medium">
@@ -98,7 +98,7 @@
             <input type="text" formControlName="street" class="input input-bordered w-full"/>
           </label>
 
-          <div class="grid grid-cols-2 gap-2 w-full">
+          <div class="grid grid-cols-2 gap-2 w-full md:col-span-2">
             <label class="form-control w-full">
               <div class="label"><span class="label-text font-medium text-nowrap">Building Number</span></div>
               <input
@@ -107,7 +107,7 @@
             </label>
             <label class="form-control w-full">
               <div class="label">
-                <span class="label-text font-medium">
+                <span class="label-text font-medium text-nowrap">
                   Apartment Number
                   <span class="label-text-alt text-base-content/50 italic">(optional)</span>
                 </span>
@@ -116,7 +116,7 @@
             </label>
           </div>
 
-          <label class="form-control w-full">
+          <label class="form-control w-full md:col-span-2">
             <div class="label"><span class="label-text font-medium">Zip Code</span></div>
             <input
               [class.input-error]="patientForm.get('address.zipCode')?.invalid && patientForm.get('address.zipCode')?.touched"
@@ -133,7 +133,7 @@
               formControlName="city" class="input input-bordered w-full"/>
           </label>
 
-          <label class="form-control w-full md:col-span-3">
+          <label class="form-control w-full md:col-span-4">
             <div class="label"><span class="label-text font-medium">Country</span></div>
             <input
               [class.input-error]="patientForm.get('address.country')?.invalid && patientForm.get('address.country')?.touched"

@@ -1,4 +1,9 @@
 export const environment = {
   production: false,
-  apiPort: 5000
+  apiUrl: 'http://localhost:5000',
+  keycloak: {
+    url: 'http://localhost:8080',
+    realm: 'medicore',
+    clientId: 'medicore-gateway-ui'
+  }
 };

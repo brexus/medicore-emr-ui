@@ -1,19 +1,14 @@
 import {Injectable} from '@angular/core';
 import {HttpClient} from "@angular/common/http";
 import {Observable} from "rxjs";
-import {
-  PatientDetails,
-  PatientRequest,
-  PatientResponse,
-  VisitResponse
-} from "../../../../medicore-common-lib-ui/dist/clinic-models";
+import {PageResponse, PatientDetails, PatientRequest, PatientResponse} from "clinic-models";
 import {environment} from "../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
 })
 export class PatientService {
-  private apiUrl = `http://localhost:${environment.apiPort}/api/v1/patient`;
+  private apiUrl = `${environment.apiUrl}/api/v1/patient`;
 
   constructor(private http: HttpClient) {
   }
@@ -22,8 +17,8 @@ export class PatientService {
     return this.http.post<PatientResponse>(`${this.apiUrl}`, patient);
   }
 
-  getAllPatients(): Observable<PatientResponse[]> {
-    return this.http.get<PatientResponse[]>(this.apiUrl);
+  getAllPatients(page: number, size: number): Observable<PageResponse<PatientResponse>> {
+    return this.http.get<PageResponse<PatientResponse>>(`${this.apiUrl}?page=${page}&size=${size}`);
   }
 
   getPatientById(id: number): Observable<PatientResponse> {

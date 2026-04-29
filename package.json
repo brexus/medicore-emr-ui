@@ -19,6 +19,7 @@
     "@angular/platform-browser-dynamic": "^17.3.0",
     "@angular/router": "^17.3.0",
     "clinic-models": "file:../medicore-common-lib-ui/dist/clinic-models",
+    "keycloak-js": "^24.0.5",
     "lucide-angular": "^0.575.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",

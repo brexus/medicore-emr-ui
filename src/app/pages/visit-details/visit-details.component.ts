@@ -1,10 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {
-  MedicalRecordRequest,
-  MedicalRecordResponse,
-  VisitResponse,
-  VisitStatusEnum
-} from "../../../../../medicore-common-lib-ui/dist/clinic-models";
+import {MedicalRecordRequest, MedicalRecordResponse, VisitResponse, VisitStatusEnum} from "clinic-models";
 import {ActivatedRoute} from "@angular/router";
 import {VisitService} from "../../services/visit.service";
 import {FormControl, FormGroup} from "@angular/forms";
@@ -15,16 +10,15 @@ import {FormControl, FormGroup} from "@angular/forms";
   styleUrl: './visit-details.component.scss'
 })
 export class VisitDetailsComponent implements OnInit {
-  visitId!: number;
-  visit?: VisitResponse;
+  public isLoadingVisitDetails: boolean = false;
+  public isLoadingStatus: boolean = false;
+  public isLoadingMedicalRecords: boolean = false;
+  public visit?: VisitResponse;
+  public statusControl = new FormControl('');
 
-  isLoadingVisitDetails: boolean = false;
-  isLoadingStatus: boolean = false;
-  isLoadingMedicalRecords: boolean = false;
+  private visitId!: number;
 
-  statusControl = new FormControl('');
-
-  medicalRecordForm = new FormGroup({
+  public medicalRecordForm = new FormGroup({
     symptoms: new FormControl(''),
     physicalExamination: new FormControl(''),
     diagnosis: new FormControl(''),
@@ -37,27 +31,6 @@ export class VisitDetailsComponent implements OnInit {
   ngOnInit(): void {
     this.visitId = Number(this.route.snapshot.paramMap.get('id'));
     this.fetchVisitDetails();
-  }
-
-  private fetchVisitDetails(): void {
-    this.isLoadingVisitDetails = true;
-
-    this.visitService.getVisitById(this.visitId).subscribe({
-      next: (visit) => {
-        this.visit = visit;
-        this.statusControl.setValue(visit.status);
-        console.log('Fetched visit details:', visit);
-
-        if (visit.medicalRecord) {
-          this.medicalRecordForm.patchValue(visit.medicalRecord);
-        }
-        this.isLoadingVisitDetails = false;
-      },
-      error: (err) => {
-        console.error('Error fetching visit details:', err);
-        this.isLoadingVisitDetails = false;
-      }
-    })
   }
 
   public upsertMedicalRecords(): void {
@@ -103,4 +76,27 @@ export class VisitDetailsComponent implements OnInit {
       }
     });
   }
+
+  private fetchVisitDetails(): void {
+    this.isLoadingVisitDetails = true;
+
+    this.visitService.getVisitById(this.visitId).subscribe({
+      next: (visit) => {
+        this.visit = visit;
+        this.statusControl.setValue(visit.status);
+        console.log('Fetched visit details:', visit);
+
+        if (visit.medicalRecord) {
+          this.medicalRecordForm.patchValue(visit.medicalRecord);
+        }
+        this.isLoadingVisitDetails = false;
+      },
+      error: (err) => {
+        console.error('Error fetching visit details:', err);
+        this.isLoadingVisitDetails = false;
+      }
+    })
+  }
+
+
 }

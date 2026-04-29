@@ -3,9 +3,11 @@ import {HttpClient} from "@angular/common/http";
 import {
   MedicalRecordRequest,
   MedicalRecordResponse,
-  VisitBasicResponse, VisitRequest,
+  PageResponse,
+  VisitBasicResponse,
+  VisitRequest,
   VisitResponse
-} from "../../../../medicore-common-lib-ui/dist/clinic-models";
+} from "clinic-models";
 import {environment} from '../../environments/environment';
 
 @Injectable({
@@ -13,13 +15,13 @@ import {environment} from '../../environments/environment';
 })
 export class VisitService {
 
-  private apiUrl = `http://localhost:${environment.apiPort}/api/v1/visit`;
+  private apiUrl = `${environment.apiUrl}/api/v1/visit`;
 
   constructor(private http: HttpClient) {
   }
 
-  getTodayVisits() {
-    return this.http.get<VisitBasicResponse[]>(`${this.apiUrl}/today`);
+  getTodayVisits(page: number, size: number) {
+    return this.http.get<PageResponse<VisitBasicResponse>>(`${this.apiUrl}/today?page=${page}&size=${size}`);
   }
 
   getVisitById(id: number) {

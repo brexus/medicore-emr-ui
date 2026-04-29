@@ -1,6 +1,6 @@
-import {Component} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
-import {PatientDetails, PatientResponse} from "../../../../../medicore-common-lib-ui/dist/clinic-models";
+import {PatientDetails} from "clinic-models";
 import {PatientService} from "../../services/patient.service";
 
 @Component({
@@ -8,10 +8,9 @@ import {PatientService} from "../../services/patient.service";
   templateUrl: './patient-details.component.html',
   styleUrl: './patient-details.component.scss'
 })
-export class PatientDetailsComponent {
-
-  isLoading: boolean = true;
-  patientDetails?: PatientDetails;
+export class PatientDetailsComponent implements OnInit {
+  public isLoading: boolean = true;
+  public patientDetails?: PatientDetails;
 
   constructor(private patientService: PatientService, private route: ActivatedRoute) {
   }
@@ -25,7 +24,8 @@ export class PatientDetailsComponent {
     }
   }
 
-  fetchPatientDetails(id: number) {
+
+  private fetchPatientDetails(id: number) {
     this.isLoading = true;
 
     this.patientService.getPatientDetailsById(id).subscribe({

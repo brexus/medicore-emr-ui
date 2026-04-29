@@ -1,42 +1,75 @@
 <div class="w-full max-w-[900px] mx-auto p-6">
   <app-header title="Today's visits">
-    <button routerLink="/visit/new" class="btn btn-sm btn-primary">
+    <button routerLink="/visit/new" class="btn btn-sm btn-primary" *ngIf="!isLoading">
       <lucide-icon name="calendar-plus"/>
-      Add
+      Schedule new visit
     </button>
   </app-header>
 
-  <app-fetching-data *ngIf="isLoading" />
+  @if (isLoading) {
+    <app-fetching-data/>
 
-  <div *ngIf="!isLoading" class="space-y-4">
-    <div *ngFor="let visit of visitList"
-         class="visit-card p-4 rounded-lg shadow border-l-4 flex justify-between items-center transition-all"
-         [ngClass]="getStatusClass(visit.status)"
-    >
-      <div class="flex flex-col gap-1 w-full">
-        <div class="text-xl font-bold font-mono text-gray-700">
-          {{ visit.visitDate | date:'HH:mm' }}
-        </div>
-        <div class="text-lg">
-          {{ visit.patient.firstName }} {{ visit.patient.lastName }}
-        </div>
-        <span class="text-xs font-bold uppercase tracking-wide">
-          {{ visit.status }}
-        </span>
-      </div>
+  } @else if (visitList.length > 0) {
+    <div class="overflow-x-auto bg-base-100 rounded-box shadow min-h-[16rem]">
+      <table class="table table-zebra w-full">
+        <thead>
+        <tr class="bg-base-200 text-base">
+          <th>Time</th>
+          <th>Patient</th>
+          <th>Status</th>
+          <th>Details</th>
+        </tr>
+        </thead>
 
-      <div>
-        <a routerLink="/visit/{{visit.id}}" class="btn btn-outline btn-sm w-fit flex-nowrap">
-          <lucide-icon name="eye" class="w-5"/>
-          Open
-        </a>
-      </div>
+        <tbody>
+          @for (visit of visitList; track visit.id) {
+            <tr class="h-[60px]" [ngClass]="getStatusClass(visit.status)">
+              <td class="font-mono font-bold">{{ visit.visitDate | date:'HH:mm' }}</td>
+              <td class="font-medium">{{ visit.patient.firstName }} {{ visit.patient.lastName }}</td>
+              <td>
+              <span class="text-xs font-bold uppercase tracking-wide">
+                {{ visit.status }}
+              </span>
+              </td>
+              <td>
+                <a routerLink="/visit/{{visit.id}}" class="btn btn-ghost btn-sm w-fit gap-1">
+                  <lucide-icon class="w-5" name="arrow-right"/>
+                </a>
+              </td>
+            </tr>
+          }
 
+        </tbody>
+      </table>
     </div>
-
-    <div *ngIf="visitList.length === 0 && isLoading!" class="text-center text-gray-500 mt-10">
+  } @else {
+    <div
+      class="text-center text-gray-500 mt-10 text-lg min-h-[16rem] flex flex-col items-center justify-center bg-base-100 rounded-box shadow p-4">
       No visits scheduled for today.
     </div>
+  }
 
-  </div>
+  @if (totalPages > 1) {
+    <div class="flex flex-row justify-center gap-2 items-center py-4">
+      <button type="button"
+              class="btn btn-outline w-10"
+              (click)="previousPage()"
+              [disabled]="pageNumber === 0"
+      >
+        <lucide-icon name="chevron-left"/>
+      </button>
+
+      <p class="text-center font-medium text-gray-500">
+        {{ pageNumber + 1 }}/{{ totalPages }}
+      </p>
+
+      <button type="button"
+              class="btn btn-outline w-10"
+              (click)="nextPage()"
+              [disabled]="pageNumber === totalPages - 1"
+      >
+        <lucide-icon name="chevron-right"/>
+      </button>
+    </div>
+  }
 </div>

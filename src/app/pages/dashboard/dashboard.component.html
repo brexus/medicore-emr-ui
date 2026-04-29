@@ -1,1 +1,102 @@
-<p>dashboard works!</p>
+<div class="w-full max-w-[1100px] mx-auto p-6">
+  <app-header title="Dashboard">
+	<div class="flex gap-2">
+	  <button class="btn btn-sm btn-outline" >
+		<lucide-icon name="refresh-cw" class="w-4"/>
+		Refresh
+	  </button>
+	  <button routerLink="/patient/new" class="btn btn-sm btn-primary">
+		<lucide-icon name="user-round-plus"/>
+		Add Patient
+	  </button>
+	</div>
+  </app-header>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+	<div class="card bg-base-100 shadow-sm border border-base-200 p-4">
+	  <div class="flex items-center justify-between">
+		<div>
+		  <div class="text-sm text-gray-500">Patients</div>
+		  <div class="text-2xl font-bold">-</div>
+		</div>
+		<lucide-icon name="users" class="w-10 h-10 text-primary"/>
+	  </div>
+	</div>
+
+	<div class="card bg-base-100 shadow-sm border border-base-200 p-4">
+	  <div class="flex items-center justify-between">
+		<div>
+		  <div class="text-sm text-gray-500">Visits today</div>
+		  <div class="text-2xl font-bold">-</div>
+		</div>
+		<lucide-icon name="calendar" class="w-10 h-10 text-primary"/>
+	  </div>
+	</div>
+
+	<div class="card bg-base-100 shadow-sm border border-base-200 p-4">
+	  <div class="flex items-center justify-between">
+		<div>
+		  <div class="text-sm text-gray-500">Upcoming</div>
+		  <div class="text-2xl font-bold">-</div>
+		</div>
+		<lucide-icon name="clock" class="w-10 h-10 text-primary"/>
+	  </div>
+	</div>
+  </div>
+
+  <!-- Main content: recent patients + recent visits -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+	<div class="card bg-base-100 shadow-sm border border-base-200 p-4">
+	  <div class="flex items-center justify-between mb-3">
+		<h3 class="text-lg font-bold">Recent patients</h3>
+		<a routerLink="/patient" class="btn btn-ghost btn-sm">See all</a>
+	  </div>
+
+	  <div class="overflow-x-auto">
+		<table class="table table-zebra w-full">
+		  <thead>
+			<tr class="bg-base-200 text-base">
+			  <th>ID</th>
+			  <th>Name</th>
+			  <th>PESEL</th>
+			  <th></th>
+			</tr>
+		  </thead>
+		  <tbody>
+<!--			<tr *ngFor="let p of recentPatients" class="h-[56px]">-->
+<!--			  <th>{{ p.id }}</th>-->
+<!--			  <td class="font-medium">{{ p.firstName }} {{ p.lastName }}</td>-->
+<!--			  <td>{{ p.pesel }}</td>-->
+<!--			  <td>-->
+<!--				<a routerLink="/patient/{{p.id}}" class="btn btn-ghost btn-sm w-fit">-->
+<!--				  <lucide-icon class="w-5" name="arrow-right"/>-->
+<!--				</a>-->
+<!--			  </td>-->
+<!--			</tr>-->
+		  </tbody>
+		</table>
+	  </div>
+	</div>
+
+	<div class="card bg-base-100 shadow-sm border border-base-200 p-4">
+	  <div class="flex items-center justify-between mb-3">
+		<h3 class="text-lg font-bold">Upcoming visits</h3>
+		<a routerLink="/visit" class="btn btn-ghost btn-sm">See all</a>
+	  </div>
+
+	  <div class="space-y-3">
+<!--		<div *ngFor="let v of recentVisits" class="p-3 rounded-lg border border-base-200 flex justify-between items-center">-->
+<!--		  <div class="flex flex-col">-->
+<!--			<div class="font-medium">{{ v.patientName }}</div>-->
+<!--			<div class="text-sm text-gray-500">{{ v.time }} — {{ v.status }}</div>-->
+<!--		  </div>-->
+<!--		  <a routerLink="/visit/{{v.id}}" class="btn btn-outline btn-sm">-->
+<!--			<lucide-icon name="arrow-right" class="w-4"/>-->
+<!--		  </a>-->
+<!--		</div>-->
+	  </div>
+	</div>
+  </div>
+
+</div>

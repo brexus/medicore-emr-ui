@@ -1,64 +1,86 @@
 <div class="p-6">
-    <app-header title="Patient records">
-      <button routerLink="/patient/new" class="btn btn-sm btn-primary">
-        <lucide-icon name="user-round-plus" />
-        Add
+  <app-header title="Patient records">
+    <button routerLink="/patient/new" class="btn btn-sm btn-primary">
+      <lucide-icon name="user-round-plus"/>
+      Add
+    </button>
+  </app-header>
+
+  @if (isLoading) {
+    <app-fetching-data/>
+
+  } @else if (patientsList.length > 0) {
+    <div class="overflow-x-auto bg-base-100 rounded-box shadow min-h-[16rem]">
+      <table class="table table-zebra w-full">
+
+        <thead>
+        <tr class="bg-base-200 text-base">
+          <th>ID</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>PESEL</th>
+          <th>Phone number</th>
+          <th>Email</th>
+          <th>Date of birth</th>
+          <th>Gender</th>
+          <th>Details</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr *ngFor="let patient of patientsList" class="h-[60px]">
+          <th>{{ patient.id }}</th>
+          <td class="font-medium">{{ patient.firstName }}</td>
+          <td class="font-medium">{{ patient.lastName }}</td>
+          <td>{{ patient.pesel }}</td>
+          <td>{{ patient.phoneNumber }}</td>
+          <td>{{ patient.email }}</td>
+          <td>{{ patient.dateOfBirth | date: "dd-MM-YYYY" }}</td>
+          <td>
+            <div class="badge badge-outline"
+                 [ngClass]="patient.gender === 'MALE' ? 'badge-info' : 'badge-secondary'">
+              {{ patient.gender === 'MALE' ? 'Male' : 'Female' }}
+            </div>
+          </td>
+          <td>
+            <a routerLink="/patient/{{patient.id}}" class="btn btn-ghost btn-sm w-fit gap-1">
+              <lucide-icon class="w-5" name="arrow-right"/>
+            </a>
+          </td>
+        </tr>
+
+        </tbody>
+
+      </table>
+    </div>
+
+  } @else {
+    <div class="flex flex-col justify-center items-center py-20">
+      <p class="mt-4 text-gray-500">No patients in the system. Click "Add Patient" to create a new patient record.</p>
+    </div>
+  }
+
+  @if (totalPages > 1) {
+    <div class="flex flex-row justify-center gap-2 items-center py-4">
+      <button type="button"
+              class="btn btn-outline w-10"
+              (click)="previousPage()"
+              [disabled]="pageNumber === 0"
+      >
+        <lucide-icon name="chevron-left"/>
       </button>
-    </app-header>
 
-  <div *ngIf="isLoading" class="flex flex-col justify-center items-center py-20">
-    <span class="loading loading-spinner loading-lg text-primary"></span>
-    <p class="mt-4 text-gray-500">Fetching data from server...</p>
-  </div>
+      <p class="text-center font-medium text-gray-500">
+        {{ pageNumber + 1 }}/{{ totalPages }}
+      </p>
 
-  <div *ngIf="!isLoading" class="overflow-x-auto bg-base-100 rounded-box shadow min-h-[16rem]">
-    <table class="table table-zebra w-full">
-
-      <thead>
-      <tr class="bg-base-200 text-base">
-        <th>ID</th>
-        <th>First Name</th>
-        <th>Last Name</th>
-        <th>PESEL</th>
-        <th>Phone number</th>
-        <th>Email</th>
-        <th>Date of birth</th>
-        <th>Gender</th>
-        <th>Details</th>
-      </tr>
-      </thead>
-
-      <tbody>
-      <tr *ngFor="let patient of patientsList" class="h-[60px]">
-        <th>{{ patient.id }}</th>
-        <td class="font-medium">{{ patient.firstName }}</td>
-        <td class="font-medium">{{ patient.lastName }}</td>
-        <td>{{ patient.pesel }}</td>
-        <td>{{ patient.phoneNumber }}</td>
-        <td>{{ patient.email }}</td>
-        <td>{{ patient.dateOfBirth | date: "dd-MM-YYYY" }}</td>
-        <td>
-          <div class="badge badge-outline"
-               [ngClass]="patient.gender === 'MALE' ? 'badge-info' : 'badge-secondary'">
-            {{ patient.gender === 'MALE' ? 'Male' : 'Female' }}
-          </div>
-        </td>
-        <td>
-          <a routerLink="/patient/{{patient.id}}" class="btn btn-outline btn-sm w-fit gap-1">
-            <lucide-icon class="w-4" name="eye"></lucide-icon>
-            Open
-          </a>
-        </td>
-      </tr>
-
-      <tr *ngIf="patientsList.length === 0">
-        <td colspan="5" class="text-center py-10 text-gray-500">
-          No patients in the system. Click "Add Patient" to create a new patient record.
-        </td>
-      </tr>
-      </tbody>
-
-    </table>
-  </div>
-
+      <button type="button"
+              class="btn btn-outline w-10"
+              (click)="nextPage()"
+              [disabled]="pageNumber === totalPages - 1"
+      >
+        <lucide-icon name="chevron-right"/>
+      </button>
+    </div>
+  }
 </div>

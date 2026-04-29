@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import {PatientResponse} from "../../../../../medicore-common-lib-ui/dist/clinic-models";
+import {Component, OnInit} from '@angular/core';
+import {PageResponse, PatientResponse} from "clinic-models";
 import {PatientService} from "../../services/patient.service";
 
 @Component({
@@ -7,31 +7,49 @@ import {PatientService} from "../../services/patient.service";
   templateUrl: './patient-list.component.html',
   styleUrl: './patient-list.component.scss'
 })
-export class PatientListComponent {
-  patientsList: PatientResponse[] = [];
+export class PatientListComponent implements OnInit {
+  public isLoading: boolean = true;
+  public patientsList: PatientResponse[] = [];
+  public pageNumber: number = 0;
+  public totalPages: number = 0;
+
+  private sizeNumber: number = 5;
 
   constructor(private patientService: PatientService) {
   }
-
-  isLoading: boolean = true;
 
   ngOnInit() {
     this.fetchPatients();
   }
 
-  fetchPatients(): void {
+  public nextPage(): void {
+    if (this.pageNumber < this.totalPages - 1) {
+      this.pageNumber++;
+      this.fetchPatients();
+    }
+  }
+
+  public previousPage(): void {
+    if (this.pageNumber > 0) {
+      this.pageNumber--;
+      this.fetchPatients();
+    }
+  }
+
+  private fetchPatients(): void {
     this.isLoading = true;
 
-    this.patientService.getAllPatients().subscribe({
-      next: (data: PatientResponse[]) => {
-        console.log(data);
-        this.patientsList = data;
+    this.patientService.getAllPatients(this.pageNumber, this.sizeNumber).subscribe({
+      next: (data: PageResponse<PatientResponse>) => {
+        this.totalPages = data.totalPages ?? 0;
+        this.patientsList = data.content ?? [];
         this.isLoading = false;
       },
       error: (err) => {
-        console.error('Wystąpił błąd podczas komunikacji z API:', err);
+        console.error('Error during fetching patients:', err);
         this.isLoading = false;
       }
     });
   }
+
 }

@@ -1,40 +1,72 @@
-# 🏥 MediCore EMR - UI
-This repository contains the frontend Single Page Application (SPA) for the MediCore healthcare platform. It serves as the primary, interactive interface for doctors, receptionists, and clinic staff. Designed with a focus on ergonomics and speed, this Web Client connects directly to the central MediCore EMR API. As the system scales, this unified dashboard will also seamlessly integrate UI modules for the upcoming **LIS** (Laboratory Information System) and **PIMS** (Pharmacy Information Management System).
+# MediCore EMR UI
 
-## 🚀 Core Features
-* 👩‍⚕️ **Visit management** 
-* 🧑‍🤝‍🧑 **Patient management**
+Frontend SPA aplikacji EMR oparta o Angular 17.
 
-## ⚙️ Tech Stack
+## Szybki start
 
-<a href="https://angular.io/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/angular/angular-original.svg" alt="angular" width="40" height="40"/> </a>
-<a href="https://www.typescriptlang.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="typescript" width="40" height="40"/> </a>
-<a href="https://tailwindcss.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg" alt="tailwind" width="40" height="40"/> </a>
-<a href="https://daisyui.com/" target="_blank" rel="noreferrer"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZvOgtTYVL_w8kND07LcUN6LRUdS54THScfA&s" alt="daisyui" width="40" height="40"/> </a>
-<a href="https://nodejs.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" alt="nodejs" width="40" height="40"/> </a>
-
-## 🛠️ Local Setup (Installation)
-
-### 📥 1. Clone the repository
-```bash
-git clone https://github.com/brexus/medicore-emr-ui
-cd medicore-emr-ui
-```
-
-### 📦 2. Install dependencies
-Install all required npm packages, including Angular CLI, Tailwind CSS, and daisyUI:
 ```bash
 npm install
+npm start
 ```
 
-### ▶️ 3. Run the Development Server
-Start the Angular development server:
-```bash
-ng serve
+Aplikacja uruchamia sie domyslnie na `http://localhost:4201`.
+
+## Konfiguracja Keycloak i API
+
+Konfiguracja jest w:
+
+- `src/environments/environment.ts`
+- `src/environments/environment.development.ts`
+
+Wymagane pola:
+
+```ts
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:5000',
+  keycloak: {
+	url: 'http://localhost:8080',
+	realm: 'medicore',
+  clientId: 'medicore-gateway-ui'
+  }
+};
 ```
-Navigate to http://localhost:4200/ in your browser.
 
-## 🔗 API Connection
-By default, the Angular application expects the backend API to be running at: 
+Uwagi konfiguracyjne Keycloak:
 
+- klient `medicore-gateway-ui` powinien byc typu public
+- valid redirect URIs: `http://localhost:4201/*`
+- web origins: `http://localhost:4201`
 
+### Troubleshooting: `login-status-iframe ... 403`
+
+Jezeli w konsoli widzisz `.../login-status-iframe.html/init ... 403`, to Keycloak odrzuca origin klienta.
+
+- sprawdz `Web Origins` i `Valid Redirect URIs` dla klienta `medicore-gateway-ui`
+- aplikacja dziala w trybie `login-required` i zawsze wymaga sesji Keycloak przy wejsciu na `4201`
+
+## Co zostalo dodane w integracji auth
+
+- `AuthService` (`keycloak-js`) z `login-required` przy starcie aplikacji, `pkceMethod: 'S256'`, `login`, `logout`, `isLoggedIn`, `token`, `hasRole`, `updateToken`
+- start auth przez `APP_INITIALIZER`
+- interceptor HTTP dodajacy `Authorization: Bearer <token>` tylko dla requestow do `environment.apiUrl`
+- guard tras z wymuszeniem logowania i kontrola roli (`data.roles`)
+- strona `403` przy braku wymaganych uprawnien
+- staly przycisk `Wyloguj` w navbarze
+
+## Jak przetestowac (checklista manualna)
+
+- [ ] Wejdz na `http://localhost:4201` bez aktywnej sesji Keycloak -> automatyczny redirect do logowania Keycloak
+- [ ] Po zalogowaniu wracasz na `http://localhost:4201` i aplikacja sie laduje
+- [ ] Otworz DevTools i sprawdz requesty do API -> maja naglowek `Authorization: Bearer ...`
+- [ ] Otworz trase wymagajaca roli `admin` (np. `/order`) kontem bez roli -> przejscie na `/403`
+- [ ] Kliknij `Wyloguj` -> sesja Keycloak zakonczona i powrot na strone startowa
+- [ ] Odswiez strone `4201` podczas aktywnej sesji -> uzytkownik pozostaje zalogowany
+
+## Wymagania API (dla backendu)
+
+- API przyjmuje Bearer JWT z klienta `4201`
+- walidacja JWT: podpis (JWKS), `issuer`, `audience`, `exp`
+- autoryzacja oparta o role/claimy
+- endpoint `GET /me` zwraca `sub`, `username`, `role`
+- CORS dopuszcza origin `http://localhost:4201` i naglowek `Authorization`
